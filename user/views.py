@@ -1,11 +1,36 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 
 # http
 from django.http import HttpRequest, HttpResponse
 
+# contrib
+from django.contrib.auth import get_user_model, login, logout, update_session_auth_hash
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+
+# models
+User = get_user_model()
+
+# forms
+from .forms import LoginForm
+
 
 def user_login(request: HttpRequest) -> HttpResponse:
     """Tela de login do usuário"""
+
+    if request.method == 'POST':
+        form = LoginForm(request, data=request.POST)
+
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+
+            messages.success(request, "Acesso autorizado!")
+            return redirect('user-login')
+
+        else:
+            messages.error(request, "Acesso negado!")
+    
 
     context = {
         
