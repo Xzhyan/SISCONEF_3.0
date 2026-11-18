@@ -1,0 +1,92 @@
+{% load django_browser_reload %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <!-- Tailwindcss compilado -->
+    <link rel="stylesheet" href="{% static 'output.css' %}">
+</head>
+<body class="min-h-screen flex flex-col bg-green-950">
+    <!-- Cabeçalho -->
+    <header class="flex items-center justify-between bg-gray-50 border-b-4 border-green-700 shadow-md">
+        <h1 class="font-semibold p-2">SISCONEF 3.0</h1>
+
+        <!--  -->
+        <nav class="relative">
+            <button id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="dropdownMenu"
+                class="menu-toggle flex items-center justify-center cursor-pointer"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.8"
+                    stroke="currentColor"
+                    class="w-10 h-10"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                    />
+                </svg>
+            </button>
+
+            <div id="dropdownMenu"
+                class="flex flex-col w-76 items-center text-center hidden absolute right-2 overflow-hidden z-50 bg-gray-100 border border-gray-500 p-2 rounded-md shadow-md text-xl gap-2"
+            >
+                <a href=""
+                    class="w-full px-4 py-2 hover:bg-gray-300 transition cursor-pointer rounded-md shadow-md"
+                >
+                    Meu usuário
+                </a>
+
+                <a href=""
+                    class="w-full px-4 py-2 hover:bg-gray-300 transition cursor-pointer rounded-md shadow-md"
+                >
+                    Mapa da força
+                </a>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Conteúdo -->
+    <main class="flex-1">
+        {% block content %} {% endblock %}
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="w-full text-center text-sm bg-gray-100 p-2">
+        <p>&copy; 2026 - Zyandev</p>
+    </footer>
+</body>
+</html>
+<script>
+    // Menu drop down
+    const menuToggle = document.getElementById("menuToggle");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+
+    menuToggle.addEventListener("click", () => {
+        dropdownMenu.classList.toggle("hidden");
+
+        const isOpen = !dropdownMenu.classList.contains("hidden");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    // Fecha ao clicar fora do menu
+    document.addEventListener("click", (event) => {
+        if (
+            !menuToggle.contains(event.target) &&
+            !dropdownMenu.contains(event.target)
+        ) {
+            dropdownMenu.classList.add("hidden");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+</script>
