@@ -10,4 +10,7 @@ urlpatterns = [
 
     # User app
     path('', include('user.urls')),
+
+    # Staff/Admin app
+    path('staff/', include('staff.urls')),
 ]

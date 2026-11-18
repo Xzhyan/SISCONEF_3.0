@@ -1,3 +1,4 @@
+# shortcuts
 from django.shortcuts import render, redirect, get_object_or_404
 
 # http
@@ -14,7 +15,6 @@ User = get_user_model()
 # forms
 from .forms import LoginForm
 
-
 def user_login(request: HttpRequest) -> HttpResponse:
     """Tela de login do usuário"""
 
@@ -26,14 +26,26 @@ def user_login(request: HttpRequest) -> HttpResponse:
             login(request, user)
 
             messages.success(request, "Acesso autorizado!")
-            return redirect('user-login')
+            return redirect('manage')
 
         else:
             messages.error(request, "Acesso negado!")
-    
+
+    else:
+        form = LoginForm()
 
     context = {
-        
+        'form': form
     }
 
     return render(request, './user/user_login.html', context)
+
+
+def user_logout(request: HttpRequest) -> HttpResponse:
+    """Faz o logout do usuário logado"""
+
+    logout(request)
+
+    messages.info(request, "Você saiu do sistema!")
+    return redirect('user-login')
+

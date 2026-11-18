@@ -13,7 +13,7 @@ class LoginForm(AuthenticationForm):
         label="Nome de usuário",
         widget=forms.TextInput(
             attrs={
-                'class': "",
+                'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2",
                 'placeholder': "informe o seu nome de usuário..."
             }
         )
@@ -23,8 +23,8 @@ class LoginForm(AuthenticationForm):
         label="Senha de acesso",
         widget=forms.PasswordInput(
             attrs={
-                'class': "",
-                'placeholder': ""
+                'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2",
+                'placeholder': "informe a sua senha de acesso..."
             }
         )
     )
