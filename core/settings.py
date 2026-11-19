@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
     # Apps
     'user',
+    'staff',
 ]
 
 MIDDLEWARE = [
@@ -145,7 +146,7 @@ MAILERS = {
 AUTH_USER_MODEL = 'user.CustomUser'
 
 # Tela de login para os redirects
-# LOGIN_URL = 'user-login'
+LOGIN_URL = 'user-login'
 
 # Controle da sessão dos usuários logados
 SESSION_COOKIE_AGE = 1800

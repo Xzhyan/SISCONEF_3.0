@@ -12,47 +12,86 @@
     <link rel="stylesheet" href="{% static 'output.css' %}">
 </head>
 <body class="min-h-screen flex flex-col bg-green-950">
+    <!-- Pop-up de alertas do sistema -->
+    {% if messages %}
+        <div class="fixed top-6 right-6 z-50 flex flex-col gap-2">
+            {% for message in messages %}
+                <div id="pop-up"
+                    class="
+                        font-semibold
+                        bg-zinc-900
+                        border border-zinc-600
+                        px-6 py-4 rounded-md shadow-md
+                        {% if message.tags == 'success' %}
+                            text-green-600
+                        {% elif message.tags == 'error' %}
+                            text-red-600
+                        {% elif message.tags == 'warning' %}
+                            text-yellow-500
+                        {% elif message.tags == 'info' %}
+                            text-blue-600
+                        {% endif %}
+                    "
+                >
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <!-- Cabeçalho -->
-    <header class="flex items-center justify-between bg-gray-50 border-b-4 border-green-700 shadow-md">
+    <header class="flex items-center justify-between bg-white border-b-4 border-green-700 shadow-md">
         <h1 class="font-semibold p-2">SISCONEF 3.0</h1>
 
-        <!--  -->
-        <nav class="relative">
-            <button id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="dropdownMenu"
-                class="menu-toggle flex items-center justify-center cursor-pointer"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.8"
-                    stroke="currentColor"
-                    class="w-10 h-10"
+        <!-- Navegação -->
+        {% if request.user.is_authenticated %}
+            <nav class="relative mr-2">
+                <button id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="dropdownMenu"
+                    class="menu-toggle flex items-center justify-center cursor-pointer"
                 >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                    />
-                </svg>
-            </button>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.8"
+                        stroke="currentColor"
+                        class="w-10 h-10"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                        />
+                    </svg>
+                </button>
 
-            <div id="dropdownMenu"
-                class="flex flex-col w-76 items-center text-center hidden absolute right-2 overflow-hidden z-50 bg-gray-100 border border-gray-500 p-2 rounded-md shadow-md text-xl gap-2"
-            >
-                <a href=""
-                    class="w-full px-4 py-2 hover:bg-gray-300 transition cursor-pointer rounded-md shadow-md"
+                <div id="dropdownMenu"
+                    class="flex flex-col w-76 items-center text-center hidden absolute right-2 overflow-hidden z-50 bg-gray-100 border border-gray-500 p-2 rounded-md shadow-md text-xl gap-2"
                 >
-                    Meu usuário
-                </a>
+                    <!-- Telas do usuário staff/admin -->
+                    {% if request.user.is_staff %}
+                        <a href="{% url 'user-list' %}"
+                            class="w-full px-4 py-2 hover:bg-gray-300 transition cursor-pointer rounded-md shadow-md"
+                        >
+                            Gerenciamento
+                        </a>
+                    {% endif %}
+                    
+                    <!-- Telas normais -->
+                    <a href=""
+                        class="w-full px-4 py-2 hover:bg-gray-300 transition cursor-pointer rounded-md shadow-md"
+                    >
+                        Mapa da força
+                    </a>
 
-                <a href=""
-                    class="w-full px-4 py-2 hover:bg-gray-300 transition cursor-pointer rounded-md shadow-md"
-                >
-                    Mapa da força
-                </a>
-            </div>
-        </nav>
+                    <a href="{% url 'user-logout' %}"
+                        class="w-full px-4 py-2 bg-red-600 hover:bg-red-500 transition cursor-pointer rounded-md shadow-md"
+                    >
+                        Sair
+                    </a>
+                </div>
+            </nav>
+        {% endif %}
     </header>
     
     <!-- Conteúdo -->
@@ -67,6 +106,20 @@
 </body>
 </html>
 <script>
+    // Fade-out do pop-up de mensagens
+    setTimeout(() => {
+        const popup = document.getElementById("pop-up");
+
+        if (popup) {
+            popup.style.transition = "opacity 0.5s ease";
+            popup.style.opacity = "0";
+
+            setTimeout(() => {
+                popup.remove();
+            }, 3000);
+        }
+    }, 3000);
+
     // Menu drop down
     const menuToggle = document.getElementById("menuToggle");
     const dropdownMenu = document.getElementById("dropdownMenu");
