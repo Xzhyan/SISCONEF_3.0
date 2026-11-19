@@ -38,7 +38,7 @@ def graduation_list(request: HttpRequest) -> HttpResponse:
     else:
         form = GraduationCreationForm()
 
-    graduations = Graduation.objects.filter(is_active=True)
+    graduations = Graduation.objects.filter(is_active=True).order_by('order')
 
     context = {
         'graduations': graduations,
@@ -75,7 +75,7 @@ def graduation_update(request: HttpRequest, id: int) -> HttpResponse:
     else:
         form = GraduationCreationForm(instance=graduation)
 
-    graduations = Graduation.objects.filter(is_active=True)
+    graduations = Graduation.objects.filter(is_active=True).order_by('order')
 
     context = {
         'graduation': graduation,

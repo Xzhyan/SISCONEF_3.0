@@ -30,7 +30,7 @@ class GraduationCreationForm(forms.ModelForm):
             'order': forms.TextInput(
                 attrs={
                     'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2",
-                    'placeholder': "antiguidade"
+                    'placeholder': "antiguidade, o menor nº é mais antigo..."
                 }
             )
         }

@@ -2,54 +2,62 @@
     <!-- Lista de ocupações -->
     <div class="md:col-span-4 flex flex-col">
         <div class="bg-white rounded-t-md border-b-4 border-green-700 shadow-md p-2">
-            <h2 class="font-semibold">Lista de ocupações</h2>
+            <h2 class="font-semibold">Lista de graduações</h2>
         </div>
         
-        <table class="text-center">
-            <colgroup>
-                <col class="w-[40%]">
-                <col class="w-[60%]">
-            </colgroup>
+        <div class="max-h-[740px] overflow-x-auto">
+            <table class="text-center">
+                <colgroup>
+                    <col class="w-[40%]">
+                    <col class="w-[10%]">
+                    <col class="w-[50%]">
+                </colgroup>
 
-            <thead class="bg-gray-900 text-sm text-white">
-                <tr>
-                    <th class="font-semibold p-1">Nome</th>
-                    <th class="font-semibold p-1">Ações</th>
-                </tr>
-            </thead>
-            <tbody class="bg-white shadow-md">
-                {% for occupation in occupations %}
-                    <tr class="hover:bg-gray-100 border-b border-gray-500 shadow-md transition">
-                        <td class="p-2">
-                            {{ occupation.name }}
-                        </td>
-
-                        <!-- Ações -->
-                        <td class="px-4 py-2">
-                            <div class="flex flex-col md:flex-row items-center justify-center gap-2">
-                                <a href="{% url 'occupation-update' occupation.id %}"
-                                    class="w-[100px] bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
-                                >
-                                    Editar
-                                </a>
-
-                                <a href="{% url 'occupation-soft-delete' occupation.id %}"
-                                    class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
-                                >
-                                    Desativar
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                {% empty %}
+                <thead class="bg-gray-900 text-sm text-white sticky top-0 z-10">
                     <tr>
-                        <td colspan="2" class="px-4 py-2 text-center">
-                            Nenhuma ocupação foi registrada no sistema...
-                        </td>
+                        <th class="font-semibold p-1">Nome</th>
+                        <th class="font-semibold p-1">Antiguidade</th>
+                        <th class="font-semibold p-1">Ações</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="bg-white shadow-md">
+                    {% for graduation in graduations %}
+                        <tr class="hover:bg-gray-100 border-b border-gray-500 shadow-md transition">
+                            <td class="p-2">
+                                {{ graduation.name }}
+                            </td>
+
+                            <td class="p-2">
+                                {{ graduation.order }}
+                            </td>
+
+                            <!-- Ações -->
+                            <td class="px-4 py-2">
+                                <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                                    <a href="{% url 'graduation-update' graduation.id %}"
+                                        class="w-[100px] bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                                    >
+                                        Editar
+                                    </a>
+
+                                    <a href="{% url 'graduation-soft-delete' graduation.id %}"
+                                        class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                                    >
+                                        Desativar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3" class="px-4 py-2 text-center">
+                                Nenhuma graduação foi registrada no sistema...
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
         <!-- Rodapé para estilizar -->
         <div class="bg-white rounded-b-md border-b-4 border-green-700 text-center select-none">...</div>
@@ -59,16 +67,16 @@
     <div class="md:col-span-2 w-full bg-white rounded-md border-b-4 border-green-700 shadow-md p-2">
         {% if editing %}
             <div class="flex flex-col md:flex-row items-center justify-between">
-                <h2 class="font-semibold p-2">Editando: {{ occupation.name }}</h2>
+                <h2 class="font-semibold p-2">Editando: {{ graduation.name }}</h2>
 
-                <a href="{% url 'occupation-list' %}"
+                <a href="{% url 'graduation-list' %}"
                     class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
                 >
                     Cancelar
                 </a>
             </div>
         {% else %}
-            <h2 class="font-semibold p-2">Adicionar ocupação</h2>
+            <h2 class="font-semibold p-2">Adicionar graduação</h2>
         {% endif %}
 
         <form method="POST"
