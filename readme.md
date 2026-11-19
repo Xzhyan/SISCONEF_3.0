@@ -5,7 +5,7 @@ npx @tailwindcss/cli -y ./user/static/input.css -o ./user/static/output.css --wa
 
 Usuários
 Subunidades
-Departments
+Occupation
 Graduações
 Militares
 Destinos

@@ -5,7 +5,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponse
 
 # contrib
-from django.contrib.auth import get_user_model, login, logout, update_session_auth_hash
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
 
@@ -15,10 +15,8 @@ User = get_user_model()
 # forms
 from user.forms import CustomUserCreateForm, CustomUserUpdateForm
 
-def staff_required(user):
-    """Verifica se o usuário autenticado é staff, para acessar o gerenciamento"""
-
-    return user.is_authenticated and user.is_staff
+# core
+from core.helpers import staff_required
 
 
 @login_required
@@ -62,7 +60,7 @@ def user_list(request: HttpRequest) -> HttpResponse:
 def user_update(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de gerenciamento com form de atualizar usuário"""
 
-    user = get_object_or_404(User, pk=id)
+    user = get_object_or_404(User, pk=id, is_active=True)
 
     if request.method == 'POST':
         form = CustomUserUpdateForm(request.POST, instance=user)
@@ -104,7 +102,7 @@ def user_update(request: HttpRequest, id: int) -> HttpResponse:
 def user_soft_delete(request: HttpRequest, id: int) -> HttpResponse:
     """Desativa um usuário pelo id"""
 
-    user = get_object_or_404(User, pk=id)
+    user = get_object_or_404(User, pk=id, is_active=True)
     user.is_active=False
     user.save(update_fields=['is_active'])
 

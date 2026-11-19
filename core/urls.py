@@ -13,4 +13,7 @@ urlpatterns = [
 
     # Staff/Admin app
     path('staff/', include('staff.urls')),
+
+    # Forcemap app
+    path('forcemap/', include('forcemap.urls')),
 ]

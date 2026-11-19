@@ -26,7 +26,12 @@ def user_login(request: HttpRequest) -> HttpResponse:
             login(request, user)
 
             messages.success(request, "Acesso autorizado!")
-            return redirect('user-list')
+            
+            if request.user.is_staff:
+                return redirect('user-list')
+
+            if not request.user.role == 'AUDITOR':
+                return redirect('military-list')
 
         else:
             messages.error(request, "Acesso negado!")

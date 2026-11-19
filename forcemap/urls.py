@@ -1,0 +1,10 @@
+from django.urls import path
+
+# views
+from forcemap.views import military_views
+
+
+urlpatterns = [
+    # Controle de militares
+    path('military/list/', military_views.military_list, name='military-list'),
+]
