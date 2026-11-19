@@ -70,7 +70,7 @@
                 >
                     <!-- Telas do usuário staff/admin -->
                     {% if request.user.is_staff %}
-                        <a href="{% url 'manage' %}"
+                        <a href="{% url 'user-list' %}"
                             class="w-full px-4 py-2 hover:bg-gray-300 transition cursor-pointer rounded-md shadow-md"
                         >
                             Gerenciamento

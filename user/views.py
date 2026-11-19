@@ -26,7 +26,7 @@ def user_login(request: HttpRequest) -> HttpResponse:
             login(request, user)
 
             messages.success(request, "Acesso autorizado!")
-            return redirect('manage')
+            return redirect('user-list')
 
         else:
             messages.error(request, "Acesso negado!")
