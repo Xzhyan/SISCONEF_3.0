@@ -81,15 +81,8 @@
             {% for field in form %}
                 <div class="flex flex-col gap-2">
                     <!-- Label e campo -->
-                    {% if field.name == 'is_staff' %}
-                        <div class="flex items-center gap-2">
-                            {{ field.label_tag }}
-                            {{ field }}
-                        </div>
-                    {% else %}
-                        {{ field.label_tag }}
-                        {{ field }}
-                    {% endif %}
+                    {{ field.label_tag }}
+                    {{ field }}
 
                     <!-- Erros do campo -->
                     {% for error in field.errors %}

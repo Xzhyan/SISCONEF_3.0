@@ -64,7 +64,7 @@
     </div>
 
     <!-- Formulário de adicionar e editar ocupação -->
-    <div class="md:col-span-2 w-full bg-white rounded-md border-b-4 border-green-700 shadow-md p-2">
+    <div class="md:col-span-2 w-full max-h-[282px] bg-white rounded-md border-b-4 border-green-700 shadow-md p-2">
         {% if editing %}
             <div class="flex flex-col md:flex-row items-center justify-between">
                 <h2 class="font-semibold p-2">Editando: {{ graduation.name }}</h2>
@@ -87,15 +87,8 @@
             {% for field in form %}
                 <div class="flex flex-col gap-2">
                     <!-- Label e campo -->
-                    {% if field.name == 'is_staff' %}
-                        <div class="flex items-center gap-2">
-                            {{ field.label_tag }}
-                            {{ field }}
-                        </div>
-                    {% else %}
-                        {{ field.label_tag }}
-                        {{ field }}
-                    {% endif %}
+                    {{ field.label_tag }}
+                    {{ field }}
 
                     <!-- Erros do campo -->
                     {% for error in field.errors %}
