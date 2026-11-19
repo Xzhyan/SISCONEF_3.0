@@ -30,7 +30,9 @@ def user_login(request: HttpRequest) -> HttpResponse:
 
         else:
             messages.error(request, "Acesso negado!")
-    
+
+    else:
+        form = LoginForm()
 
     context = {
         
