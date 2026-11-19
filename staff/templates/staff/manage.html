@@ -34,6 +34,12 @@
                     >
                         Graduações
                     </a>
+
+                    <a href="{% url 'destination-list' %}"
+                        class="w-full mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Destinos
+                    </a>
                 </div>
             </div>
         </div>
@@ -54,6 +60,10 @@
 
             {% if graduation_page %}
                 {% include 'staff/components/graduations.html' %}
+            {% endif %}
+
+            {% if destination_page %}
+                {% include 'staff/components/destinations.html' %}
             {% endif %}
         </div>
     </div>

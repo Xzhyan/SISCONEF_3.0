@@ -34,10 +34,10 @@
                                 {{ user.get_role_display }}
                             </td>
                             <td class="p-2">
-                                {{ user.is_staff }}
+                                {{ user.is_staff|yesno:"Sim,Não" }}
                             </td>
                             <td class="p-2">
-                                {{ user.is_superuser }}
+                                {{ user.is_superuser|yesno:"Sim,Não" }}
                             </td>
 
                             <!-- Ações -->

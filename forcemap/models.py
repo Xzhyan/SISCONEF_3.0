@@ -57,7 +57,6 @@ class Graduation(models.Model):
 
     # Serve como antiguidade, quanto menor o número mais antigo
     order = models.IntegerField(
-        max_length=2,
         null=True,
         blank=True
     )
@@ -66,3 +65,27 @@ class Graduation(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Destination(models.Model):
+    """Modelo de destino"""
+
+    name = models.CharField(
+        max_length=150,
+        unique=True
+    )
+
+    # Para identificar destinos que podem ser usados no sistema de férias/folgas longas
+    dayoff = models.BooleanField(default=False)
+
+    is_active = models.BooleanField(default=True)
+
+    def save(self, *args, **kwargs):
+        if self.name:
+            self.name = self.name.upper()
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
