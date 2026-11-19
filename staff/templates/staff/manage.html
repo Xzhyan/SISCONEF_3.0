@@ -3,7 +3,59 @@
 {% block title %} Gerenciamento {% endblock %}
 
 {% block content %}
-<div class="w-full flex items-center justify-center">
+<div class="w-full flex flex-col p-2">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
+        <!-- Menu do gerenciamento -->
+        <div class="md:col-span-1">
+            <div class="w-full flex flex-col bg-white rounded-md shadow-md p-2 gap-2">
+                <h2 class="font-semibold text-center">Menu de Gerenciamento</h2>
 
+                <div class="flex flex-col gap-2 text-center">
+                    <a href="{% url 'user-list' %}"
+                        class="w-full mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Usuários
+                    </a>
+
+                    <a href="{% url 'subunit-list' %}"
+                        class="w-full mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Subunidades
+                    </a>
+
+                    <a href="{% url 'occupation-list' %}"
+                        class="w-full mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Ocupações
+                    </a>
+
+                    <a href="{% url 'graduation-list' %}"
+                        class="w-full mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Graduações
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Area de conteúdos -->
+        <div class="md:col-span-4">
+            {% if user_page %}
+                {% include 'staff/components/users.html' %}
+            {% endif %}
+
+            {% if subunit_page %}
+                {% include 'staff/components/subunits.html' %}
+            {% endif %}
+
+            {% if occupation_page %}
+                {% include 'staff/components/occupations.html' %}
+            {% endif %}
+
+            {% if graduation_page %}
+                {% include 'staff/components/graduations.html' %}
+            {% endif %}
+        </div>
+    </div>
 </div>
 {% endblock %}
