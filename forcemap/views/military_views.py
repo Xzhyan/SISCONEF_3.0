@@ -8,6 +8,9 @@ from django.http import HttpRequest, HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
+# core
+from core.helpers import staff_required
+
 # models
 from ..models import Military
 from staff.models import Subunit
@@ -15,11 +18,6 @@ from staff.models import Subunit
 # forms
 from ..forms.military_form import MilitaryCreationForm
 
-
-def staff_required(user):
-    """Verifica se o usuário autenticado é staff, para acessar o gerenciamento"""
-
-    return user.is_authenticated and user.is_staff
 
 @login_required
 def military_list(request: HttpRequest) -> HttpResponse:
@@ -64,4 +62,33 @@ def military_list(request: HttpRequest) -> HttpResponse:
         'form': form,
     }
 
-    return render(request, 'forcemap/militaries.html', context)
+    return render(request, 'forcemap/military/militaries.html', context)
+
+
+@login_required
+def military_create(request: HttpRequest) -> HttpResponse:
+    """Tela de criação de militar"""
+
+    if request.method == 'POST':
+        form = MilitaryCreationForm(request.POST)
+
+        if form.is_valid():
+            military = form.save(commit=False)
+            military.subunit = subunit
+            military.save()
+
+            messages.success(request, "Militar adicionado com sucesso!")
+            return redirect('military-list')
+
+        else:
+            messages.error(request, "Erro ao adicionar militar!")
+
+    else:
+        form = MilitaryCreationForm()
+
+    context = {
+        # forms
+        'form': form,
+    }
+
+    return render(request, 'forcemap/military/create.html', context)

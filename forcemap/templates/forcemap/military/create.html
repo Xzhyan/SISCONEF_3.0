@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %} Militares {% endblock %}
+
+{% block content %}
+<div class="w-full flex flex-col p-2 gap-2">
+    <!-- Cabeçalho da página -->
+    <div class="w-full flex bg-white rounded-md shadow-md p-2">
+        <h2 class="font-semibold">Adicionar militares</h2>
+    </div>
+
+    <!-- Espaço dos formulários -->
+    <div class="flex flex-col gap-2">
+        <div class="w-full flex flex-col bg-white rounded-md shadow-md p-2 border border-gray-200">
+            <form method="POST"
+                class="flex flex-col gap-4 text-left"
+            >
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 rounded-md shadow-md border border-gray-200 p-2">
+                    {% for field in form %}
+                        <div class="flex flex-col">
+                            <!-- Label e campo -->
+                            {{ field.label_tag }}
+                            {{ field }}
+
+                            <!-- Erros do campo -->
+                            {% for error in field.errors %}
+                                <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
+                                    <p>{{ error }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Erros gerais do form -->
+                {% for error in form.non_field_errors %}
+                    <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
+                        <p>{{ error }}</p>
+                    </div>
+                {% endfor %}
+
+                <!-- Botões de adicionar e remover -->
+                <div class="flex gap-2 items-center justify-center">
+                    <button type="button"
+                        class="w-[50px] text-lg bg-blue-700 hover:bg-blue-600 transition border border-gray-200 text-white transition rounded-md shadow-md cursor-pointer font-semibold p-2"
+                    >
+                        +
+                    </button>
+                    <button type="button"
+                        class="w-[50px] text-lg bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md cursor-pointer font-semibold p-2"
+                    >
+                        -
+                    </button>
+                </div>
+
+                <button type="submit"
+                    class="w-[200px] mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                >
+                    Adicionar tudo
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

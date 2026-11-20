@@ -14,14 +14,14 @@ class MilitaryCreationForm(forms.ModelForm):
             'graduation',
             'number',
             'name',
-            'occupations'
+            'occupation'
         ]
 
         labels = {
             'graduation': "Graduação",
             'number': "Número",
             'name': "Nome",
-            'occupations': "Ocupação (Seção ou função especifica)"
+            'occupation': "Ocupação (Seção ou função especifica)"
         }
 
         widgets = {
@@ -45,7 +45,7 @@ class MilitaryCreationForm(forms.ModelForm):
                 }
             ),
 
-            'occupations': forms.SelectMultiple(
+            'occupation': forms.Select(
                 attrs={
                     'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2"
                 }
@@ -56,3 +56,4 @@ class MilitaryCreationForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields['graduation'].empty_label = "Selecione uma graduação"
+        self.fields['occupation'].empty_label = "Selecione uma ocupação"

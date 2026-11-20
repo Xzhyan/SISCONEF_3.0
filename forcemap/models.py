@@ -24,15 +24,15 @@ class Military(models.Model):
     )
 
     number = models.IntegerField(
-        max_length=5,
         null=True,
         blank=True
     )
 
     name = models.CharField(max_length=150)
 
-    occupations = models.ManyToManyField(
+    occupation = models.ForeignKey(
         Occupation,
+        on_delete=models.SET_NULL,
         related_name='militaries',
         null=True,
         blank=True
