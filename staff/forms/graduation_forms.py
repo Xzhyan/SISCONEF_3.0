@@ -27,7 +27,7 @@ class GraduationCreationForm(forms.ModelForm):
                     'placeholder': "informe o nome da Seção ou Função..."
                 }
             ),
-            'order': forms.TextInput(
+            'order': forms.NumberInput(
                 attrs={
                     'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2",
                     'placeholder': "antiguidade, o menor nº é mais antigo..."

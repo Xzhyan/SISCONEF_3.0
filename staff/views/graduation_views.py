@@ -1,6 +1,9 @@
 # shortcuts
 from django.shortcuts import render, redirect, get_object_or_404
 
+# db
+from django.db.models import Max
+
 # http
 from django.http import HttpRequest, HttpResponse
 
@@ -12,10 +15,10 @@ from django.contrib import messages
 from core.helpers import staff_required
 
 # models
-from forcemap.models import Graduation
+from ..models import Graduation
 
 # forms
-from forcemap.forms.graduation_forms import GraduationCreationForm
+from ..forms.graduation_forms import GraduationCreationForm
 
 
 @login_required
@@ -23,11 +26,23 @@ from forcemap.forms.graduation_forms import GraduationCreationForm
 def graduation_list(request: HttpRequest) -> HttpResponse:
     """Tela de listagem e controle de graduações"""
 
+    graduations = Graduation.objects.filter(is_active=True).order_by('order')
+
+    # Futuramente implementar auto correção da ordem de antiguidade
+    # Ordem de antiguidade conforme 'order'
+    last_order = Graduation.objects.filter(
+        is_active=True
+    ).aggregate(Max('order'))['order__max']
+
+    next_order = (last_order or 0) + 1
+
     if request.method == 'POST':
         form = GraduationCreationForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            graduation = form.save(commit=False)
+            graduation.order = next_order
+            graduation.save()
 
             messages.success(request, "Graduação adicionada com sucesso!")
             return redirect('graduation-list')
@@ -37,8 +52,6 @@ def graduation_list(request: HttpRequest) -> HttpResponse:
 
     else:
         form = GraduationCreationForm()
-
-    graduations = Graduation.objects.filter(is_active=True).order_by('order')
 
     context = {
         'graduations': graduations,

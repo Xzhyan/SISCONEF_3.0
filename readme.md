@@ -10,7 +10,7 @@ Graduações
 Militares
 Destinos
 Tiragem de faltas
-Cadastro de férias
+Cadastro de férias (Planejamento de férias)
 
 Usuário:
 - id

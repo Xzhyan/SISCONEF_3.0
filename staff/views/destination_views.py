@@ -12,10 +12,10 @@ from django.contrib import messages
 from core.helpers import staff_required
 
 # models
-from forcemap.models import Destination
+from ..models import Destination
 
 # forms
-from forcemap.forms.destination_forms import DestinationCreationForm
+from ..forms.destination_forms import DestinationCreationForm
 
 
 @login_required

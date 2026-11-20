@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %} Militares {% endblock %}
+
+{% block content %}
+<div class="w-full flex flex-col p-2 gap-2">
+    <!-- Barra de navegação -->
+    <div class="w-full flex flex-col">
+        <!-- Cabeçalho -->
+        <div class="bg-white rounded-t-md shadow-md p-2">
+            <p>Efetivo da SU: <b class="class="font-semibold"">{{ subunit }}</b></p>
+        </div>
+
+        <!-- Menu -->
+        <div class="grid grid-cols md:grid-cols-4 gap-2">
+            <div class="w-full flex flex-col bg-green-700 hover:bg-green-600 transition rounded-b-md shadow-md text-center text-white">
+                <a href=""
+                    class="w-full uppercase font-semibold text-2xl p-1"
+                >
+                    Oficiais
+                </a>
+            </div>
+
+            <div class="w-full flex flex-col bg-green-700 hover:bg-green-600 transition rounded-b-md shadow-md text-center text-white">
+                <a href=""
+                    class="w-full uppercase font-semibold text-2xl p-1"
+                >
+                    ST e Sargentos
+                </a>
+            </div>
+
+            <div class="w-full flex flex-col bg-green-700 hover:bg-green-600 transition rounded-b-md shadow-md text-center text-white">
+                <a href=""
+                    class="w-full uppercase font-semibold text-2xl p-1"
+                >
+                    Cabos e Soldados
+                </a>
+            </div>
+
+            <div class="w-full flex flex-col bg-green-700 hover:bg-green-600 transition rounded-b-md shadow-md text-center text-white">
+                <a href=""
+                    class="w-full uppercase font-semibold text-2xl p-1"
+                >
+                    Soldados EV
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
