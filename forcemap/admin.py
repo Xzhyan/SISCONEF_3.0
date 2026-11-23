@@ -1,10 +1,11 @@
 from django.contrib import admin
 
 # models
-from .models import Military
+from .models import Military, Dayoff
 
 models_to_admin_site = [
-    Military
+    Military,
+    Dayoff
 ]
 
 for model in models_to_admin_site:

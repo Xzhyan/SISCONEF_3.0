@@ -17,7 +17,7 @@
                 </a>
             </div>
         {% else %}
-            <h2 class="font-semibold p-2">Adicionar militar</h2>
+            <h2 class="font-semibold p-2 text-center">Adicionar militar</h2>
         {% endif %}
 
         <form method="POST"
@@ -50,14 +50,20 @@
             <button type="submit"
                 class="w-[200px] mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
             >
-                Adicionar
+                {% if editing %}
+                    Salvar
+                {% else %}
+                    Adicionar
+                {% endif %}
             </button>
-
-            <a href="{% url 'military-create' %}"
-                class="text-center bg-blue-700 hover:bg-blue-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
-            >
-                Adicionar muitos militares
-            </a>
+            
+            {% if not editing %}
+                <a href="{% url 'military-create' %}"
+                    class="text-center bg-blue-700 hover:bg-blue-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                >
+                    Adicionar muitos militares
+                </a>
+            {% endif %}
         </form>
     </div>
 
@@ -67,12 +73,15 @@
         <div class="flex flex-col md:flex-row items-center justify-between bg-white border border-gray-200 rounded-md shadow-md p-2">
             <h2 class="font-semibold">Lista de militares</h2>
 
-            <input type="search" class="w-[400px] bg-gray-200 p-2 rounded-md shadow-md" placeholder="Procurar militar...">
+            <input type="search" id="search"
+                class="w-[400px] bg-gray-200 p-2 rounded-md shadow-md"
+                placeholder="Procurar militar..."
+            >
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
             {% for military in militaries %}
-                <div class="flex flex-col text-center items-center justify-center bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
+                <div class="search-content flex flex-col text-center items-center justify-center bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
                     <!-- Nome de ocupação -->
                     <div class="flex flex-col items-center justify-center">
                         <p class="font-semibold">{{ military }}</p>
@@ -101,4 +110,22 @@
         </div>
     </div>
 </div>
+<script>
+    const search = document.getElementById('search');
+    const contents = document.querySelectorAll('.search-content');
+
+    search.addEventListener('input', () => {
+
+        const value = search.value.toLowerCase();
+
+        contents.forEach(content => {
+
+            const text = content.textContent.toLowerCase();
+
+            content.style.display = text.includes(value) ? '' : 'none';
+
+        });
+
+    });
+</script>
 {% endblock %}

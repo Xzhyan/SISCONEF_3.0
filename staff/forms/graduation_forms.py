@@ -1,7 +1,7 @@
 from django import forms
 
 # models
-from ..models import Graduation
+from ..models import Graduation, GraduationGroup
 
 
 class GraduationCreationForm(forms.ModelForm):
@@ -34,3 +34,33 @@ class GraduationCreationForm(forms.ModelForm):
                 }
             )
         }
+
+
+class GroupCreationForm(forms.ModelForm):
+    """Formulário para criação/edição de grupos de graduações"""
+
+    class Meta:
+        model = GraduationGroup
+
+        fields = [
+            'name',
+            'graduations'
+        ]
+
+        labels = {
+            'name': "Nome",
+            'graduations': "Graduações"
+        }
+
+        widgets = {
+            'name': forms.TextInput(
+                attrs={
+                    'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2",
+                    'placeholder': "nome do grupo de graduações"
+                }
+            ),
+            'graduations': forms.CheckboxSelectMultiple(
+                attrs={}
+            )
+        }
+

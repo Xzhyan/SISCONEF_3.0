@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %} Militares {% endblock %}
+
+{% block content %}
+<div class="w-full flex flex-col p-2 gap-2">
+    <div class="w-full flex flex-col">
+        <!-- Titulo de pesquisar -->
+        <div class="flex flex-col md:flex-row items-center justify-between bg-white border-b-4 border-green-900 rounded-t-md shadow-md p-2">
+            <h2 class="font-semibold">Registro de férias e dispensas longas</h2>
+
+            <input type="search" id="search"
+                class="w-[400px] bg-gray-200 p-2 rounded-md shadow-md"
+                placeholder="Procurar militar..."
+            >
+        </div>
+
+        <!-- Botões -->
+        <div class="w-full grid grid-cols-1 md:grid-cols-2">
+            <button id="no-reg-btn"
+                class="bg-green-700 uppercase hover:bg-green-600 transition text-white transition rounded-bl-md shadow-md p-2 cursor-pointer font-semibold"
+            >
+                Sem registro
+            </button>
+
+            <button id="with-reg-btn"
+                class="bg-gray-900 uppercase hover:bg-gray-800 transition text-white transition rounded-br-md shadow-md p-2 cursor-pointer font-semibold"
+            >
+                Com registro
+            </button>
+        </div>
+    </div>
+
+    <!-- Listagem de 'Sem registro' -->
+    <div id="no-reg-content" class="grid grid-cols-1 md:grid-cols-4 gap-2">
+        {% for military in militaries %}
+            <div class="search-content flex flex-col text-center items-center justify-center bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
+                <!-- Nome de ocupação -->
+                <div class="flex flex-col items-center justify-center">
+                    <p class="font-semibold">{{ military }}</p>
+                    
+                    {% if military.occupation %}
+                        <p class="text-sm">({{ military.occupation }})</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Ações -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                    <a href="{% url 'dayoff-create' military.id %}"
+                        class="w-[100px] bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Registrar
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="md:col-span-4 text-center p-2 bg-white rounded-md shadow-md">
+                Nenhuma militar foi registrado...
+            </p>
+        {% endfor %}
+    </div>
+
+    <div id="with-reg-content" class="grid grid-cols-1 md:grid-cols-4 gap-2">
+        {% for dayoff in dayoffs %}
+            <div class="search-content flex flex-col text-center items-center justify-center bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
+                <!-- Nome de ocupação -->
+                <div class="flex flex-col items-center justify-center">
+                    <p class="font-semibold">{{ dayoff }}as</p>
+                    
+                    {% if dayoff.occupation %}
+                        <p class="text-sm">({{ dayoff.occupation }})</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Ações -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                    <a href="{% url 'military-update' military.id %}"
+                        class="w-[100px] bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Editar
+                    </a>
+
+                    <a href="{% url 'military-delete' military.id %}"
+                        class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    >
+                        Desativar
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="md:col-span-4 text-center p-2 bg-white rounded-md shadow-md">
+                Nenhuma férias ou dispensa longa foi registrada...
+            </p>
+        {% endfor %}
+    </div>
+</div>
+<script>
+    const noRegBtn = document.getElementById('no-reg-btn');
+    const withRegBtn = document.getElementById('with-reg-btn');
+
+    const noRegContent = document.getElementById('no-reg-content');
+    const withRegContent = document.getElementById('with-reg-content');
+
+    // Alternar conteúdo e estilo dos botões
+    function toggleContent(activeContent, inactiveContent, activeBtn, inactiveBtn) {
+
+        // Conteúdo
+        activeContent.classList.remove('hidden');
+        inactiveContent.classList.add('hidden');
+
+        // Botão ativo
+        activeBtn.classList.replace('bg-gray-900', 'bg-green-700');
+        activeBtn.classList.replace('hover:bg-gray-800', 'hover:bg-green-600');
+
+        // Botão inativo
+        inactiveBtn.classList.replace('bg-green-700', 'bg-gray-900');
+        inactiveBtn.classList.replace('hover:bg-green-600', 'hover:bg-gray-800');
+    }
+
+    // Estado inicial
+    toggleContent(noRegContent, withRegContent, noRegBtn, withRegBtn);
+
+    // Sem registro
+    noRegBtn.addEventListener('click', () => {
+        toggleContent(noRegContent, withRegContent, noRegBtn, withRegBtn);
+    });
+
+    // Com registro
+    withRegBtn.addEventListener('click', () => {
+        toggleContent(withRegContent, noRegContent, withRegBtn, noRegBtn);
+    });
+</script>
+{% endblock %}

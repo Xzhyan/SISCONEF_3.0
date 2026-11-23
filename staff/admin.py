@@ -1,13 +1,14 @@
 from django.contrib import admin
 
 # models
-from .models import Subunit, Occupation, Graduation, Destination
+from .models import Subunit, Occupation, Graduation, Destination, GraduationGroup
 
 models_to_admin_site = [
     Subunit,
     Occupation,
     Graduation,
-    Destination
+    Destination,
+    GraduationGroup
 ]
 
 for model in models_to_admin_site:

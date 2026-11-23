@@ -6,7 +6,8 @@ from staff.views import (
     user_views,
     subunit_views,
     occupation_views,
-    graduation_views
+    graduation_views,
+    group_views
 )
 
 
@@ -30,6 +31,11 @@ urlpatterns = [
     path('graduation/list/', graduation_views.graduation_list, name='graduation-list'),
     path('graduation/update/<int:id>/', graduation_views.graduation_update, name='graduation-update'),
     path('graduation/delete/<int:id>/', graduation_views.graduation_soft_delete, name='graduation-soft-delete'),
+
+    # Grupos de graduações
+    path('group/list/', group_views.group_list, name='group-list'),
+    path('group/update/<int:id>/', group_views.group_update, name='group-update'),
+    path('group/delete/<int:id>/', group_views.group_soft_delete, name='group-soft-delete'),
 
     # Destinos
     path('destination/list/', destination_views.destination_list, name='destination-list'),

@@ -8,9 +8,6 @@ from django.http import HttpRequest, HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
-# core
-from core.helpers import staff_required
-
 # models
 from ..models import Military
 from staff.models import Subunit

@@ -1,7 +1,7 @@
 from django.urls import path
 
 # views
-from forcemap.views import military_views
+from forcemap.views import military_views, dayoff_views
 
 
 urlpatterns = [
@@ -10,4 +10,8 @@ urlpatterns = [
     path('military/create/', military_views.military_create, name='military-create'),
     path('military/update/<int:id>/', military_views.military_update, name='military-update'),
     path('military/delete/<int:id>/', military_views.military_delete, name='military-delete'),
+
+    # Registro de militares de férias
+    path('dayoff/list/', dayoff_views.dayoff_list, name='dayoff-list'),
+    path('dayoff/create/<int:id>/', dayoff_views.dayoff_create, name='dayoff-create'),
 ]

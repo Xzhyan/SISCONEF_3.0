@@ -88,3 +88,23 @@ class Destination(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class GraduationGroup(models.Model):
+    """Grupo de graduações"""
+
+    name = models.CharField(
+        max_length=150,
+        unique=True
+    )
+
+    graduations = models.ManyToManyField(
+        Graduation,
+        related_name='graduationgroups',
+        blank=True
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
