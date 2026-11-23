@@ -4,22 +4,25 @@
 
 {% block content %}
 <div class="w-full flex flex-col p-2 gap-2">
-    <!-- Cabeçalho da página -->
-    <div class="w-full flex bg-white rounded-md shadow-md p-2">
-        <h2 class="font-semibold">Bem-vindo ao "Adicionar Militares"</h2>
-    </div>
-    
-    <!-- Conteúdo -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-        <!-- Formulário de militar único -->
-        <div class="flex flex-col h-[420px] bg-white border border-gray-200 rounded-md shadow-md gap-2 p-2">
-            <h2 class="font-semibold text-center">Adicionar um único militar</h2>
+    <div class="flex flex-col bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+            <h2 class="font-semibold p-2">Adicionar muitos militares</h2>
 
-            <form method="POST"
-                class="flex flex-col gap-4 text-left"
+            <a href="{% url 'military-list' %}"
+                class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
             >
-                {% csrf_token %}
+                Cancelar
+            </a>
+        </div>
+    </div>
 
+    <div class="flex flex-col">
+        <form method="POST"
+            class="flex flex-col gap-2"
+        >
+            {% csrf_token %}
+
+            <div class="grid grid-cols-4 text-sm bg-white border border-gray-200 rounded-md shadow-md p-2 gap-4">
                 {% for field in form %}
                     <div class="flex flex-col">
                         <!-- Label e campo -->
@@ -35,25 +38,88 @@
                     </div>
                 {% endfor %}
 
-                <!-- Erros gerais do form -->
-                {% for error in form.non_field_errors %}
-                    <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
-                        <p>{{ error }}</p>
-                    </div>
-                {% endfor %}
+                <div class="col-span-2 flex flex-col gap-2 text-red-600">
+                    <p>Ao selecionar a graduação, todos os militares vão ser adicionar com essa graduação.</p>
+
+                    <p>Selecione o campo (Ocupação) apenas se for necessário adicionar muitos militares de uma mesma ocupação.</p>
+                </div>
+            </div>
+
+            <!-- Erros gerais do form -->
+            {% for error in form.non_field_errors %}
+                <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
+                    <p>{{ error }}</p>
+                </div>
+            {% endfor %}
+
+            <div id="military-container" class="grid grid-cols-2 bg-green-900 border border-gray-200 rounded-md shadow-md p-2 gap-2">
+                <!-- Div para adicionar nº e nome dos militares -->
+                <div class="military-row flex flex-col md:flex-row gap-2">
+                    <input type="number" id="number" name="number[]"
+                        class="w-[100px] bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2"
+                        placeholder="nº"
+                    >
+
+                    <input type="text" id="name" name="name[]"
+                        class="w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2"
+                        placeholder="nome de guerra do militar..."
+                    >
+                </div>
+            </div>
+      
+            <!-- Botões de adicionar e remover -->
+            <div class="mx-auto flex flex-col md:flex-row bg-white border border-gray-200 rounded-md shadow-md items-center justify-center gap-2">
+                <button type="button" id="add-military"
+                    class="w-[50px] bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                >
+                    +
+                </button>
+
+                <button type="button" id="remove-military"
+                    class="w-[50px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                >
+                    -
+                </button>
 
                 <button type="submit"
-                    class="w-[200px] mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                    class="w-[200px] bg-blue-700 hover:bg-blue-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
                 >
-                    Adicionar
+                    Salvar tudo
                 </button>
-            </form>
-        </div>
-
-        <!-- Formulário de muitos militares -->
-        <div class="md:col-span-3 bg-gray-200 border border-gray-200 rounded-md shadow-md gap-2 p-2">
-
-        </div>
+            </div>
+        </form>
     </div>
 </div>
+<script>
+    const container = document.getElementById('military-container');
+
+    const addButton = document.getElementById('add-military');
+    const removeButton = document.getElementById('remove-military');
+
+    // Adicionar conjunto de inputs
+    addButton.addEventListener('click', () => {
+
+        const newRow = container.querySelector('.military-row').cloneNode(true);
+
+        // Limpa os valores dos inputs clonados
+        newRow.querySelectorAll('input').forEach(input => {
+            input.value = '';
+        });
+
+        container.appendChild(newRow);
+
+    });
+
+    // Remover último conjunto de inputs
+    removeButton.addEventListener('click', () => {
+
+        const rows = container.querySelectorAll('.military-row');
+
+        // Mantém pelo menos um conjunto
+        if (rows.length > 1) {
+            rows[rows.length - 1].remove();
+        }
+
+    });
+</script>
 {% endblock %}

@@ -16,7 +16,7 @@ from ..models import Military
 from staff.models import Subunit
 
 # forms
-from ..forms.military_form import MilitaryCreationForm
+from ..forms.military_form import MilitaryCreationForm, MilitaryMultiCreationForm
 
 
 @login_required
@@ -63,6 +63,56 @@ def military_list(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'forcemap/military/militaries.html', context)
+
+
+@login_required
+def military_create(request: HttpRequest) -> HttpResponse:
+    """Tela de criação de vários militares"""
+
+    # Subunidade do usuário logado
+    subunit = Subunit.objects.filter(
+        manager=request.user
+    ).first()
+
+    if request.method == 'POST':
+        form = MilitaryMultiCreationForm(request.POST)
+
+        if form.is_valid():
+            graduation = form.cleaned_data['graduation']
+            occupation = form.cleaned_data['occupation']
+
+            # campos de dinâmicos
+            numbers = request.POST.getlist('number[]')
+            names = request.POST.getlist('name[]')
+
+            for number, name in zip(numbers, names):
+                # print(graduation)
+                # print(occupation)
+                # print(number, name)
+
+                Military.objects.create(
+                    subunit=subunit,
+                    graduation=graduation,
+                    number=number,
+                    name=name,
+                    occupation=occupation
+                )
+
+            messages.success(request, "Militares criados com sucesso!")
+            return redirect('military-list')
+
+        else:
+            messages.error(request, "Erro ao criar os militares!")
+
+    else:
+        form = MilitaryMultiCreationForm()
+
+    context = {
+        # forms
+        'form': form,
+    }
+
+    return render(request, 'forcemap/military/create.html', context)
 
 
 @login_required
@@ -116,31 +166,13 @@ def military_update(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, 'forcemap/military/militaries.html', context)
 
 
+@login_required
+def military_delete(request: HttpRequest, id: int) -> HttpResponse:
+    """Desativa um militar conforme id passado"""
 
-# @login_required
-# def military_create(request: HttpRequest) -> HttpResponse:
-#     """Tela de criação de militar"""
+    military = get_object_or_404(Military, pk=id)
+    military.is_active = False
+    military.save()
 
-#     if request.method == 'POST':
-#         form = MilitaryCreationForm(request.POST)
-
-#         if form.is_valid():
-#             military = form.save(commit=False)
-#             military.subunit = subunit
-#             military.save()
-
-#             messages.success(request, "Militar adicionado com sucesso!")
-#             return redirect('military-list')
-
-#         else:
-#             messages.error(request, "Erro ao adicionar militar!")
-
-#     else:
-#         form = MilitaryCreationForm()
-
-#     context = {
-#         # forms
-#         'form': form,
-#     }
-
-#     return render(request, 'forcemap/military/create.html', context)
+    messages.success(request, "Militar desativado com sucesso!")
+    return redirect('military-list')

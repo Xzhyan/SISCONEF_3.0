@@ -53,7 +53,7 @@
                 Adicionar
             </button>
 
-            <a href=""
+            <a href="{% url 'military-create' %}"
                 class="text-center bg-blue-700 hover:bg-blue-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
             >
                 Adicionar muitos militares
@@ -90,7 +90,7 @@
                             Editar
                         </a>
 
-                        <a href=""
+                        <a href="{% url 'military-delete' military.id %}"
                             class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
                         >
                             Desativar
