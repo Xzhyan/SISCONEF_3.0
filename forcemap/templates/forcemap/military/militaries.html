@@ -3,14 +3,101 @@
 {% block title %} Militares {% endblock %}
 
 {% block content %}
-<div class="w-full flex flex-col p-2 gap-2">
-    <!-- Barra de navegação -->
-    <div class="w-full flex flex-col">
-        <!-- Cabeçalho -->
-        <div class="bg-white rounded-md shadow-md p-2">
-            <p>Efetivo da SU: <b class="class="font-semibold"">{{ subunit }}</b></p>
+<div class="w-full grid grid-cols-1 md:grid-cols-4 p-2 gap-2">
+    <!-- Formulário -->
+    <div class="flex flex-col h-[492px] bg-white border border-gray-200 rounded-md shadow-md gap-2 p-2 {% if editing %} ring-2 ring-blue-500 bg-blue-50/50 {% else %} ring-1 ring-gray-200 bg-white {% endif %}">
+        {% if editing %}
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <h2 class="font-semibold p-2">Editando: {{ military }}</h2>
 
-            inpu
+                <a href="{% url 'military-list' %}"
+                    class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                >
+                    Cancelar
+                </a>
+            </div>
+        {% else %}
+            <h2 class="font-semibold p-2">Adicionar militar</h2>
+        {% endif %}
+
+        <form method="POST"
+            class="flex flex-col gap-4 text-left"
+        >
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="flex flex-col">
+                    <!-- Label e campo -->
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    <!-- Erros do campo -->
+                    {% for error in field.errors %}
+                        <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
+                            <p>{{ error }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <!-- Erros gerais do form -->
+            {% for error in form.non_field_errors %}
+                <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
+                    <p>{{ error }}</p>
+                </div>
+            {% endfor %}
+
+            <button type="submit"
+                class="w-[200px] mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+            >
+                Adicionar
+            </button>
+
+            <a href=""
+                class="text-center bg-blue-700 hover:bg-blue-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+            >
+                Adicionar muitos militares
+            </a>
+        </form>
+    </div>
+
+    <!-- Lista de militares -->
+    <div class="md:col-span-3 flex flex-col gap-2">
+        <!-- Titulo e Pesquisa -->
+        <div class="flex flex-col md:flex-row items-center justify-between bg-white border border-gray-200 rounded-md shadow-md p-2">
+            <h2 class="font-semibold">Lista de militares</h2>
+
+            <input type="search" class="w-[400px] bg-gray-200 p-2 rounded-md shadow-md" placeholder="Procurar militar...">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            {% for military in militaries %}
+                <div class="flex flex-col text-center items-center justify-center bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
+                    <!-- Nome de ocupação -->
+                    <div class="flex flex-col items-center justify-center">
+                        <p class="font-semibold">{{ military }}</p>
+                        
+                        {% if military.occupation %}
+                            <p class="text-sm">({{ military.occupation }})</p>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Ações -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                        <a href="{% url 'military-update' military.id %}"
+                            class="w-[100px] bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                        >
+                            Editar
+                        </a>
+
+                        <a href=""
+                            class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                        >
+                            Desativar
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
         </div>
     </div>
 </div>

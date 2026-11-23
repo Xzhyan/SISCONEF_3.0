@@ -1,5 +1,5 @@
 # shortcuts
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 
 # http
 from django.http import HttpRequest, HttpResponse
@@ -66,29 +66,81 @@ def military_list(request: HttpRequest) -> HttpResponse:
 
 
 @login_required
-def military_create(request: HttpRequest) -> HttpResponse:
-    """Tela de criação de militar"""
+def military_update(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela de listagem e controle de militares"""
+
+    # Militar que vai ser editado
+    military = get_object_or_404(Military, pk=id)
+
+    # Subunidade do usuário logado
+    subunit = Subunit.objects.filter(
+        manager=request.user
+    ).first()
 
     if request.method == 'POST':
-        form = MilitaryCreationForm(request.POST)
+        form = MilitaryCreationForm(request.POST, instance=military)
 
         if form.is_valid():
-            military = form.save(commit=False)
-            military.subunit = subunit
-            military.save()
+            form.save()
 
-            messages.success(request, "Militar adicionado com sucesso!")
+            messages.success(request, "Militar atualizado com sucesso!")
             return redirect('military-list')
 
         else:
-            messages.error(request, "Erro ao adicionar militar!")
+            messages.error(request, "Erro ao atualizar militar!")
 
     else:
-        form = MilitaryCreationForm()
+        form = MilitaryCreationForm(instance=military)
+
+    militaries = Military.objects.filter(
+        subunit=subunit,
+        is_active=True
+    )
+
+    # Desenvolver um sistema de criar grupos de graduações
+    # Ai crio o grupo 'OFICIAIS' com as graduações de oficias
+    # Isso para facilitar o controle e agrupar os militares por PDG
 
     context = {
+        'subunit': subunit,
+        'military': military,
+        'militaries': militaries,
+
         # forms
         'form': form,
+
+        # estado de edição
+        'editing': True
     }
 
-    return render(request, 'forcemap/military/create.html', context)
+    return render(request, 'forcemap/military/militaries.html', context)
+
+
+
+# @login_required
+# def military_create(request: HttpRequest) -> HttpResponse:
+#     """Tela de criação de militar"""
+
+#     if request.method == 'POST':
+#         form = MilitaryCreationForm(request.POST)
+
+#         if form.is_valid():
+#             military = form.save(commit=False)
+#             military.subunit = subunit
+#             military.save()
+
+#             messages.success(request, "Militar adicionado com sucesso!")
+#             return redirect('military-list')
+
+#         else:
+#             messages.error(request, "Erro ao adicionar militar!")
+
+#     else:
+#         form = MilitaryCreationForm()
+
+#     context = {
+#         # forms
+#         'form': form,
+#     }
+
+#     return render(request, 'forcemap/military/create.html', context)
