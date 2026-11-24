@@ -56,8 +56,8 @@ class MilitaryCreationForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['graduation'].empty_label = "Selecione uma graduação"
-        self.fields['occupation'].empty_label = "Selecione uma ocupação"
+        self.fields['graduation'].empty_label = "selecione uma graduação"
+        self.fields['occupation'].empty_label = "selecione uma ocupação"
 
 
 class MilitaryMultiCreationForm(forms.ModelForm):
@@ -93,5 +93,5 @@ class MilitaryMultiCreationForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['graduation'].empty_label = "Selecione uma graduação"
-        self.fields['occupation'].empty_label = "Selecione uma ocupação"
+        self.fields['graduation'].empty_label = "selecione uma graduação"
+        self.fields['occupation'].empty_label = "selecione uma ocupação"

@@ -85,10 +85,7 @@
                     <!-- Nome de ocupação -->
                     <div class="flex flex-col items-center justify-center">
                         <p class="font-semibold">{{ military }}</p>
-                        
-                        {% if military.occupation %}
-                            <p class="text-sm">({{ military.occupation }})</p>
-                        {% endif %}
+                        <p class="text-sm">({{ military.occupation|default:"tropa" }})</p>
                     </div>
                     
                     <!-- Ações -->

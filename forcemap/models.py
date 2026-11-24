@@ -93,4 +93,4 @@ class Dayoff(models.Model):
                 })
 
     def __str__(self):
-        return f'{self.military} - {self.total_days} dias'
+        return f'{self.military} - {self.total_days} dia(s)'

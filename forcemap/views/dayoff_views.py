@@ -9,11 +9,11 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
 # models
-from ..models import Military
+from ..models import Dayoff, Military
 from staff.models import Subunit
 
 # forms
-from ..forms.military_form import MilitaryCreationForm, MilitaryMultiCreationForm
+from ..forms.dayoff_form import DayoffCreationForm
 
 
 @login_required
@@ -28,9 +28,14 @@ def dayoff_list(request: HttpRequest) -> HttpResponse:
     militaries = Military.objects.filter(
         subunit=subunit,
         is_active=True
+    ).exclude(
+        dayoffs__is_active=True
     )
 
-    dayoffs = {}
+    dayoffs = Dayoff.objects.filter(
+        military__subunit=subunit,
+        is_active=True
+    )
 
     context = {
         'militaries': militaries,
@@ -44,8 +49,30 @@ def dayoff_list(request: HttpRequest) -> HttpResponse:
 def dayoff_create(request: HttpResponse, id: int) -> HttpResponse:
     """Tela de registro de férias ou dispensa longa"""
 
+    military = get_object_or_404(Military, pk=id)
+
+    if request.method == 'POST':
+        form = DayoffCreationForm(request.POST)
+
+        if form.is_valid():
+            dayoff = form.save(commit=False)
+            dayoff.military = military
+            dayoff.save()
+
+            messages.success(request, "Férias/Dispensa registrada com sucesso!")
+            return redirect('dayoff-list')
+
+        else:
+            messages.error(request, "Erro ao registrar Férias/Dispensa!")
+
+    else:
+        form = DayoffCreationForm()
+
     context = {
-        
+        'military': military,
+
+        # forms
+        'form': form,
     }
 
     return render(request, 'forcemap/dayoff/create.html', context)
