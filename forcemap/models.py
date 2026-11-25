@@ -66,6 +66,8 @@ class Dayoff(models.Model):
         on_delete=models.PROTECT
     )
 
+    date = models.DateTimeField(auto_now_add=True)
+
     date_start = models.DateField(
         verbose_name='Data de início'
     )
@@ -94,3 +96,26 @@ class Dayoff(models.Model):
 
     def __str__(self):
         return f'{self.military} - {self.total_days} dia(s)'
+
+
+class Presence(models.Model):
+    """Modelo de tiragem de faltas"""
+
+    military = models.ForeignKey(
+        Military,
+        related_name='presences',
+        on_delete=models.CASCADE,
+    )
+
+    destination = models.ForeignKey(
+        Destination,
+        related_name='presences',
+        on_delete=models.PROTECT
+    )
+
+    date = models.DateTimeField(auto_now_add=True)
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f'{self.military} - {self.destination}'

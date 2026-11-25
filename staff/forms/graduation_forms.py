@@ -64,3 +64,9 @@ class GroupCreationForm(forms.ModelForm):
             )
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['graduations'].queryset = Graduation.objects.filter(
+            is_active=True
+        ).order_by('order')

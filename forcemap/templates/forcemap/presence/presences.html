@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %} Militares {% endblock %}
+
+{% block content %}
+<div class="w-full flex flex-col p-2 gap-2">
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="w-full flex flex-col">
+            <!-- Titulo e pesquisar -->
+            <div class="flex flex-col md:flex-row items-center justify-between bg-white border-b-4 border-green-900 rounded-t-md shadow-md p-2">
+                <h2 class="font-semibold">Tiragem de faltas</h2>
+
+                <div class="flex flex-col md:flex-row gap-2 items-center justify-center">
+                    {{ form.destination.label }}
+                    {{ form.destination }}
+                </div>
+
+                <input type="search" id="search"
+                    class="w-[400px] bg-gray-200 p-2 rounded-md shadow-md"
+                    placeholder="Procurar militar..."
+                >
+            </div>
+
+            <!-- Botões -->
+            <div class="w-full flex flex-col md:flex-row">
+                {% for group in groups %}
+                    <button type="button" data-group="{{ group.name }}"
+                        class="group-btn w-full {% if forloop.first %} bg-green-700 hover:bg-green-600 {% else %} bg-gray-900 hover:bg-gray-800 {% endif %} uppercase transition text-white transition rounded-b-md shadow-md p-2 cursor-pointer font-semibold"
+                    >
+                        {{ group.name }}
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Listagem por grupo -->
+        {% for group in groups %}
+            <!-- Conteúdo -->
+            <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-4 gap-2 p-2">
+                
+                <!-- Listagem de militares por grupo -->
+                {% for military in group.militaries %}
+                    
+                    <!-- Card do militar -->
+                    <div class="grid grid-cols-3 p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
+                        <div class="flex flex-col col-span-2 items-center justify-center">
+                            <p class="font-semibold">{{ military }}</p>
+                            
+                            <p class="text-sm">({{ military.occupation|default:"tropa" }})</p>
+
+                            <div class="mt-2 bg-gray-300 px-2 py-1 rounded-md shadow-md">
+                                <p>Destino: <span class="destination-name font-semibold"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center">
+                            <!-- Chechbox -->
+                            <input type="checkbox"
+                                name="military_ids"
+                                value="{{ military.id }}"
+                                class="military-checkbox w-6 h-6 accent-green-600 cursor-pointer"
+                                required
+                            >
+
+                            <!-- Destino selecionado -->
+                            <input
+                                type="hidden"
+                                name="destinations"
+                                class="military-destination"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                {% empty %}
+                    <div class="w-full text-center p-2 bg-white rounded-md shadow-md">
+                        <p>Nenhum militar encontrado neste grupo.</p>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% endfor %}
+    </form>
+</div>
+<script>
+    // Botões de mudar conteudo
+    const buttons = document.querySelectorAll('.group-btn');
+    const contents = document.querySelectorAll('.group-content');
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+
+            const groupName = button.dataset.group;
+
+            // Alterna os conteúdos
+            contents.forEach(content => {
+                if (content.dataset.group === groupName) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+
+            // Alterna as cores dos botões
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-green-700', 'hover:bg-green-600');
+                btn.classList.add('bg-gray-900', 'hover:bg-gray-800');
+            });
+
+            button.classList.remove('bg-gray-900', 'hover:bg-gray-800');
+            button.classList.add('bg-green-700', 'hover:bg-green-600');
+
+        });
+    });
+
+    // Esquema de checkbox
+    const destinationSelect = document.querySelector('[name="destination"]');
+    const checkboxes = document.querySelectorAll('.military-checkbox');
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', () => {
+            const card = checkbox.closest('.grid');
+            const destinationInput = card.querySelector('.military-destination');
+            const destinationName = card.querySelector('.destination-name');
+
+            if (checkbox.checked) {
+                const selectedOption = destinationSelect.selectedOptions[0];
+
+                destinationInput.value = destinationSelect.value;
+                destinationName.textContent = selectedOption.textContent;
+            } else {
+                destinationInput.value = '';
+                destinationName.textContent = '';
+            }
+        });
+    });
+</script>
+{% endblock %}

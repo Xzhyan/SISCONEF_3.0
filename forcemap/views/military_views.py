@@ -5,8 +5,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponse
 
 # contrib
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
+
+# core
+from core.helpers import roles_required
 
 # models
 from ..models import Military
@@ -17,6 +20,7 @@ from ..forms.military_form import MilitaryCreationForm, MilitaryMultiCreationFor
 
 
 @login_required
+@user_passes_test(roles_required)
 def military_list(request: HttpRequest) -> HttpResponse:
     """Tela de listagem e controle de militares"""
 
@@ -45,11 +49,7 @@ def military_list(request: HttpRequest) -> HttpResponse:
     militaries = Military.objects.filter(
         subunit=subunit,
         is_active=True
-    )
-
-    # Desenvolver um sistema de criar grupos de graduações
-    # Ai crio o grupo 'OFICIAIS' com as graduações de oficias
-    # Isso para facilitar o controle e agrupar os militares por PDG
+    ).order_by('graduation__order')
 
     context = {
         'subunit': subunit,
@@ -63,6 +63,7 @@ def military_list(request: HttpRequest) -> HttpResponse:
 
 
 @login_required
+@user_passes_test(roles_required)
 def military_create(request: HttpRequest) -> HttpResponse:
     """Tela de criação de vários militares"""
 
@@ -78,19 +79,15 @@ def military_create(request: HttpRequest) -> HttpResponse:
             graduation = form.cleaned_data['graduation']
             occupation = form.cleaned_data['occupation']
 
-            # campos de dinâmicos
+            # campos dinâmicos
             numbers = request.POST.getlist('number[]')
             names = request.POST.getlist('name[]')
 
             for number, name in zip(numbers, names):
-                # print(graduation)
-                # print(occupation)
-                # print(number, name)
-
                 Military.objects.create(
                     subunit=subunit,
                     graduation=graduation,
-                    number=number,
+                    number=int(number) if number.strip() else None,
                     name=name,
                     occupation=occupation
                 )
@@ -113,6 +110,7 @@ def military_create(request: HttpRequest) -> HttpResponse:
 
 
 @login_required
+@user_passes_test(roles_required)
 def military_update(request: HttpRequest, id: int) -> HttpResponse:
     """Tela de listagem e controle de militares"""
 
@@ -144,10 +142,6 @@ def military_update(request: HttpRequest, id: int) -> HttpResponse:
         is_active=True
     )
 
-    # Desenvolver um sistema de criar grupos de graduações
-    # Ai crio o grupo 'OFICIAIS' com as graduações de oficias
-    # Isso para facilitar o controle e agrupar os militares por PDG
-
     context = {
         'subunit': subunit,
         'military': military,
@@ -164,6 +158,7 @@ def military_update(request: HttpRequest, id: int) -> HttpResponse:
 
 
 @login_required
+@user_passes_test(roles_required)
 def military_delete(request: HttpRequest, id: int) -> HttpResponse:
     """Desativa um militar conforme id passado"""
 

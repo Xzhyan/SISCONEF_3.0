@@ -3,6 +3,7 @@ from django import forms
 
 # models
 from ..models import Military
+from staff.models import Graduation
 
 
 class MilitaryCreationForm(forms.ModelForm):
@@ -56,6 +57,10 @@ class MilitaryCreationForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        self.fields['graduation'].queryset = Graduation.objects.filter(
+            is_active=True
+        ).order_by('order')
+
         self.fields['graduation'].empty_label = "selecione uma graduação"
         self.fields['occupation'].empty_label = "selecione uma ocupação"
 
@@ -92,6 +97,10 @@ class MilitaryMultiCreationForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+        self.fields['graduation'].queryset = Graduation.objects.filter(
+            is_active=True
+        ).order_by('order')
 
         self.fields['graduation'].empty_label = "selecione uma graduação"
         self.fields['occupation'].empty_label = "selecione uma ocupação"

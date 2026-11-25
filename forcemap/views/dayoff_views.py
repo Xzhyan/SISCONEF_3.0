@@ -5,8 +5,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponse
 
 # contrib
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
+
+# core
+from core.helpers import roles_required
 
 # models
 from ..models import Dayoff, Military
@@ -17,6 +20,7 @@ from ..forms.dayoff_form import DayoffCreationForm
 
 
 @login_required
+@user_passes_test(roles_required)
 def dayoff_list(request: HttpRequest) -> HttpResponse:
     """Tela de listagem de dispensas longas e férias"""
 
@@ -46,6 +50,7 @@ def dayoff_list(request: HttpRequest) -> HttpResponse:
 
 
 @login_required
+@user_passes_test(roles_required)
 def dayoff_create(request: HttpResponse, id: int) -> HttpResponse:
     """Tela de registro de férias ou dispensa longa"""
 
@@ -76,3 +81,16 @@ def dayoff_create(request: HttpResponse, id: int) -> HttpResponse:
     }
 
     return render(request, 'forcemap/dayoff/create.html', context)
+
+
+@login_required
+@user_passes_test(roles_required)
+def dayoff_delete(request: HttpRequest, id: int) -> HttpResponse:
+    """Desativa o dayoff conforme o id passado"""
+
+    dayoff = get_object_or_404(Dayoff, pk=id)
+    dayoff.is_active=False
+    dayoff.save()
+
+    messages.success(request, "Férias/Dispensa excluída!")
+    return redirect('dayoff-list')
