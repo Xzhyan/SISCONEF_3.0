@@ -12,7 +12,7 @@ from django.contrib import messages
 from core.helpers import roles_required
 
 # models
-from ..models import Military
+from ..models import Military, Presence
 from staff.models import Subunit, GraduationGroup
 
 # forms
@@ -29,7 +29,25 @@ def presences(request: HttpRequest) -> HttpResponse:
         manager=request.user
     ).first()
 
-    form = PresenceCreationForm()
+    if request.method == 'POST':
+        form = PresenceCreationForm()
+
+        # obtems os dados
+        military_ids = request.POST.getlist('military_ids')
+        destinations = request.POST.getlist('destinations')
+
+        # registra a presença no banco de dados
+        for military_id, destination_id in zip(military_ids, destinations):
+            Presence.objects.create(
+                military_id=military_id,
+                destination_id=destination_id
+            )
+
+        messages.success(request, "Tiragem de faltas concluída!")
+        return redirect('presences')
+
+    else:
+        form = PresenceCreationForm()
 
     groups = GraduationGroup.objects.filter(is_active=True)
 

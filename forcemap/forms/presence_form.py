@@ -32,8 +32,13 @@ class PresenceCreationForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields['destination'].queryset = Destination.objects.filter(
-            dayoff=False,
-            is_active=True
-        )
+                dayoff=False,
+                is_active=True
+            ).order_by('id')
 
-        self.fields['destination'].empty_label = "selecione o destino"
+        self.fields['destination'].empty_label = None
+
+        default_destination = self.fields['destination'].queryset.first()
+
+        if default_destination:
+            self.fields['destination'].initial = default_destination.pk
