@@ -27,7 +27,7 @@
                                 {{ group.name }}
                             </td>
 
-                            <td class="p-2">
+                            <td class="graduation-list p-2">
                                 {% for graduation in group.graduations.all %}
                                     {{ graduation.name }}
                                 {% endfor %}
@@ -127,3 +127,13 @@
         </form>
     </div>
 </div>
+<script>
+    const lists = document.querySelectorAll('.graduation-list');
+
+    lists.forEach(list => {
+        list.textContent = list.textContent
+            .trim()
+            .split(/\s+/)
+            .join(', ');
+    });
+</script>

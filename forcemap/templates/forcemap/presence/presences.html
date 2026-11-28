@@ -4,17 +4,12 @@
 
 {% block content %}
 <div class="w-full flex flex-col p-2 gap-2">
-    <form method="POST"
-        class="flex flex-col items-center justify-center"
-    >
-        {% csrf_token %}
-
         <div class="w-full flex flex-col">
             <!-- Titulo e pesquisar -->
             <div class="flex flex-col md:flex-row items-center justify-between bg-white border-b-4 border-green-900 rounded-t-md shadow-md p-2">
                 <h2 class="font-semibold">Tiragem de faltas</h2>
 
-                <div class="flex flex-col md:flex-row gap-2 items-center justify-center">
+                <div class="flex flex-col md:flex-row gap-2 items-center justify-center w-full max-w-xs">
                     {{ form.destination.label }}
                     {{ form.destination }}
                 </div>
@@ -36,62 +31,134 @@
                 {% endfor %}
             </div>
         </div>
+    
+    <!-- Militares sem falta tirada -->
+    <div class="w-full flex flex-col">
+        <form method="POST"
+            class="flex flex-col items-center justify-center gap-2"
+        >
+            {% csrf_token %}
+
+            <!-- Listagem por grupo -->
+            {% for group in groups %}
+                <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-4 gap-2">
+                    <!-- Listagem de militares por grupo -->
+                    {% for military in group.militaries %}
+                        <!-- Card do militar -->
+                        <div class="grid grid-cols-3 p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
+                            <div class="flex flex-col col-span-2 items-center justify-center">
+                                <p class="font-semibold">{{ military }}</p>
+                                
+                                <p class="text-sm">({{ military.occupation|default:"tropa" }})</p>
+
+                                <div class="mt-2 bg-gray-300 px-2 py-1 rounded-md shadow-md">
+                                    <p>Destino: <span class="destination-name font-semibold"></span></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-center">
+                                <!-- Chechbox -->
+                                <input type="checkbox"
+                                    name="military_ids"
+                                    value="{{ military.id }}"
+                                    class="military-checkbox w-6 h-6 accent-green-600 cursor-pointer"
+                                    required
+                                >
+
+                                <!-- Destino selecionado -->
+                                <input
+                                    type="hidden"
+                                    name="destinations"
+                                    class="military-destination"
+                                    required
+                                >
+                            </div>
+                        </div>
+                    {% empty %}
+                        <!-- <div class="w-full col-span-4 text-center p-2 bg-white rounded-md shadow-md">
+                            <p>Nenhum militar encontrado neste grupo.</p>
+                        </div> -->
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <!-- Botão -->
+            {% if has_militaries %}
+                <button type="submit"
+                    class="w-[230px] bg-green-700 hover:bg-green-600 transition border-2 border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                >
+                    Finalizar tiragem de faltas
+                </button>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Militares com falta tirada no dia atual -->
+    <div class="w-full flex flex-col">
+        <!-- Listagem por grupo -->
+        {% for group in groups %}
+            <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-4 gap-2">
+                <!-- Listagem de militares por grupo -->
+                {% for presence in group.presences %}
+                    <div class="p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
+                        <div class="flex flex-col items-center justify-center">
+                            <p class="font-semibold">
+                                {{ presence.military }}
+                            </p>
+
+                            <p class="text-sm">
+                                ({{ presence.military.occupation|default:"tropa" }})
+                            </p>
+
+                            <div class="flex flex-row uppercase font-semibold">
+                                <p class="bg-gray-300 rounded-l-md shadow-md px-2 py-1">
+                                    {{ presence.destination }}
+                                </p>
+
+                                <button type="button"
+                                    class="uppercase bg-green-700 hover:bg-green-600 cursor-pointer text-white rounded-r-md shadow-md px-2 py-1"
+                                >
+                                    Alterar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Militares com no registro de férias/dispensa longa -->
+    <div class="w-full flex flex-col gap-2">
+        <div class="bg-gray-800 text-white font-semibold rounded-md shadow-md p-2 text-center">
+            <h2>MILITARES REGISTRADOS COM FÉRIAS OU DISPENSA LONGA</h2>
+        </div>
 
         <!-- Listagem por grupo -->
         {% for group in groups %}
-            <!-- Conteúdo -->
-            <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-4 gap-2 p-2">
-                
+            <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-4 gap-2">
                 <!-- Listagem de militares por grupo -->
-                {% for military in group.militaries %}
-                    
+                {% for dayoff in group.dayoffs %}
                     <!-- Card do militar -->
-                    <div class="grid grid-cols-3 p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
-                        <div class="flex flex-col col-span-2 items-center justify-center">
-                            <p class="font-semibold">{{ military }}</p>
+                    <div class="p-2 bg-gray-300 border border-gray-200 rounded-md shadow-md gap-2 text-center">
+                        <div class="flex flex-col items-center justify-center">
+                            <p class="font-semibold">{{ dayoff.military }}</p>
                             
-                            <p class="text-sm">({{ military.occupation|default:"tropa" }})</p>
+                            <p class="text-sm">({{ dayoff.military.occupation|default:"tropa" }})</p>
 
-                            <div class="mt-2 bg-gray-300 px-2 py-1 rounded-md shadow-md">
-                                <p>Destino: <span class="destination-name font-semibold"></span></p>
+                            <div class="mt-2 bg-gray-400 px-2 py-1 rounded-md shadow-md">
+                                <p>Destino:
+                                    <span class="destination-name font-semibold">
+                                        {{ dayoff.destination }}
+                                    </span>
+                                </p>
                             </div>
                         </div>
-
-                        <div class="flex items-center justify-center">
-                            <!-- Chechbox -->
-                            <input type="checkbox"
-                                name="military_ids"
-                                value="{{ military.id }}"
-                                class="military-checkbox w-6 h-6 accent-green-600 cursor-pointer"
-                                required
-                            >
-
-                            <!-- Destino selecionado -->
-                            <input
-                                type="hidden"
-                                name="destinations"
-                                class="military-destination"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                {% empty %}
-                    <div class="w-full text-center p-2 bg-white rounded-md shadow-md">
-                        <p>Nenhum militar encontrado neste grupo.</p>
                     </div>
                 {% endfor %}
-
             </div>
         {% endfor %}
-
-        <!-- Botão -->
-        <button type="submit"
-            class="w-[230px] bg-green-700 hover:bg-green-600 transition border-2 border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
-        >
-            Finalizar tiragem de faltas
-        </button>
-    </form>
+    </div>
 </div>
 <script>
     // Botões de mudar conteudo

@@ -4,6 +4,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 # http
 from django.http import HttpRequest, HttpResponse
 
+# utils
+from django.utils import timezone
+
 # contrib
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
@@ -12,7 +15,7 @@ from django.contrib import messages
 from core.helpers import roles_required
 
 # models
-from ..models import Military, Presence
+from ..models import Military, Presence, Dayoff
 from staff.models import Subunit, GraduationGroup
 
 # forms
@@ -29,6 +32,66 @@ def presences(request: HttpRequest) -> HttpResponse:
         manager=request.user
     ).first()
 
+    # verificação de militares com dipensa longa ou férias
+    dayoffs = Dayoff.objects.filter(
+        military__subunit=subunit,
+        date_end__gte=timezone.localdate(),
+        is_active=True
+    ).select_related(
+        'military',
+        'destination',
+        'military__graduation'
+    )
+
+    # verificação de tiragem de faltas na data atual
+    presences = Presence.objects.filter(
+        military__subunit=subunit,
+        date=timezone.localdate(),
+        is_active=True
+    )
+
+    # grupo de graduações para dividir os militares
+    groups = GraduationGroup.objects.filter(is_active=True)
+
+    # estados de controle dos groups
+    has_dayoffs = False
+    has_militaries = False
+
+    # agrupas os militares conforme destino e graduação
+    for group in groups:
+                # militares de férias/dispensa longa
+        group.dayoffs = dayoffs.filter(
+            military__graduation__graduationgroups=group
+        ).order_by('military__graduation__order')
+
+        # militares com falta tirada
+        group.presences = presences.filter(
+            military__graduation__graduationgroups=group
+        ).select_related(
+            'military',
+            'destination',
+            'military__graduation'
+        ).order_by(
+            'military__graduation__order'
+        )
+
+        # militares sem falta tirada
+        group.militaries = Military.objects.filter(
+            graduation__graduationgroups=group
+        ).exclude(
+            dayoffs__in=dayoffs
+        ).exclude(
+            presences__in=presences
+        ).select_related(
+            'graduation'
+        ).order_by(
+            'graduation__order'
+        ).distinct()
+
+        if group.militaries.exists():
+            has_militaries = True
+
+    # formulário de tiragem de faltas
     if request.method == 'POST':
         form = PresenceCreationForm()
 
@@ -49,27 +112,14 @@ def presences(request: HttpRequest) -> HttpResponse:
     else:
         form = PresenceCreationForm()
 
-    groups = GraduationGroup.objects.filter(is_active=True)
-
-    for group in groups:
-        group.militaries = Military.objects.filter(
-            graduation__graduationgroups=group
-        ).select_related('graduation')
-
     context = {
         'groups': groups,
 
         # forms
-        'form': form
+        'form': form,
+
+        # estado para controle dos groups
+        'has_militaries': has_militaries
     }
 
     return render(request, 'forcemap/presence/presences.html', context)
-
-# military_ids = request.POST.getlist('military_ids')
-# destinations = request.POST.getlist('destinations')
-
-# for military_id, destination_id in zip(military_ids, destinations):
-#     Presence.objects.create(
-#         military_id=military_id,
-#         destination_id=destination_id
-#     )
