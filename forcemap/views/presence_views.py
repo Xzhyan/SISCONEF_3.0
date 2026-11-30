@@ -123,3 +123,34 @@ def presences(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, 'forcemap/presence/presences.html', context)
+
+
+@login_required
+@user_passes_test(roles_required)
+def change_presence(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela de alterar destino de uma presença"""
+
+    presence = get_object_or_404(Presence, pk=id)
+
+    if request.method == 'POST':
+        form = PresenceCreationForm(request.POST, instance=presence)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, "Presença alterada com sucesso!")
+
+        else:
+            messages.error(request, "Erro ao alterar a presença!")
+
+    else:
+        form = PresenceCreationForm(instance=presence)
+
+    context = {
+        'presence': presence,
+
+        # forms
+        'form': form,
+    }
+
+    return render(request, 'forcemap/presence/change_presence.html', context)

@@ -115,11 +115,11 @@
                                     {{ presence.destination }}
                                 </p>
 
-                                <button type="button"
+                                <a href="{% url 'change-presence' presence.id %}"
                                     class="uppercase bg-green-700 hover:bg-green-600 cursor-pointer text-white rounded-r-md shadow-md px-2 py-1"
                                 >
                                     Alterar
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>

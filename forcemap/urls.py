@@ -18,4 +18,5 @@ urlpatterns = [
 
     # Tiragem de faltas
     path('presence/', presence_views.presences, name='presences'),
+    path('presence/change/<int:id>/', presence_views.change_presence, name='change-presence')
 ]
