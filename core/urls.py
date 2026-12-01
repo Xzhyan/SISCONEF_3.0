@@ -16,4 +16,7 @@ urlpatterns = [
 
     # Forcemap app
     path('forcemap/', include('forcemap.urls')),
+
+    # Report app
+    path('report/', include('report.urls'))
 ]

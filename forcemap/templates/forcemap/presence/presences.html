@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %} Militares {% endblock %}
+{% block title %} Tiragem de faltas {% endblock %}
 
 {% block content %}
 <div class="w-full flex flex-col p-2 gap-2">
@@ -45,7 +45,7 @@
                     <!-- Listagem de militares por grupo -->
                     {% for military in group.militaries %}
                         <!-- Card do militar -->
-                        <div class="grid grid-cols-3 p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
+                        <div class="search-content grid grid-cols-3 p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
                             <div class="flex flex-col col-span-2 items-center justify-center">
                                 <p class="font-semibold">{{ military }}</p>
                                 
@@ -100,7 +100,7 @@
             <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-4 gap-2">
                 <!-- Listagem de militares por grupo -->
                 {% for presence in group.presences %}
-                    <div class="p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
+                    <div class="search-content p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">
                         <div class="flex flex-col items-center justify-center">
                             <p class="font-semibold">
                                 {{ presence.military }}
@@ -140,7 +140,7 @@
                 <!-- Listagem de militares por grupo -->
                 {% for dayoff in group.dayoffs %}
                     <!-- Card do militar -->
-                    <div class="p-2 bg-gray-300 border border-gray-200 rounded-md shadow-md gap-2 text-center">
+                    <div class="search-content p-2 bg-gray-300 border border-gray-200 rounded-md shadow-md gap-2 text-center">
                         <div class="flex flex-col items-center justify-center">
                             <p class="font-semibold">{{ dayoff.military }}</p>
                             
@@ -211,6 +211,24 @@
                 destinationName.textContent = '';
             }
         });
+    });
+
+    // Pesquisar
+    const search = document.getElementById('search');
+    const searchContents = document.querySelectorAll('.search-content');
+
+    search.addEventListener('input', () => {
+
+        const value = search.value.toLowerCase();
+
+        searchContents.forEach(content => {
+
+            const text = content.textContent.toLowerCase();
+
+            content.style.display = text.includes(value) ? '' : 'none';
+
+        });
+
     });
 </script>
 {% endblock %}

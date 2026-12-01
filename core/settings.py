@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'user',
     'staff',
     'forcemap',
+    'report'
 ]
 
 MIDDLEWARE = [

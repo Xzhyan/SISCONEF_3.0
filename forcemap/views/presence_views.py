@@ -59,7 +59,7 @@ def presences(request: HttpRequest) -> HttpResponse:
 
     # agrupas os militares conforme destino e graduação
     for group in groups:
-                # militares de férias/dispensa longa
+        # militares de férias/dispensa longa
         group.dayoffs = dayoffs.filter(
             military__graduation__graduationgroups=group
         ).order_by('military__graduation__order')
@@ -77,6 +77,7 @@ def presences(request: HttpRequest) -> HttpResponse:
 
         # militares sem falta tirada
         group.militaries = Military.objects.filter(
+            subunit=subunit,
             graduation__graduationgroups=group
         ).exclude(
             dayoffs__in=dayoffs
@@ -139,6 +140,7 @@ def change_presence(request: HttpRequest, id: int) -> HttpResponse:
             form.save()
 
             messages.success(request, "Presença alterada com sucesso!")
+            return redirect('presences')
 
         else:
             messages.error(request, "Erro ao alterar a presença!")
