@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="w-full flex flex-col p-2 gap-2">
-        <div class="w-full flex flex-col">
+        <div class="w-full flex flex-col sticky top-0 z-20">
             <!-- Titulo e pesquisar -->
             <div class="flex flex-col md:flex-row items-center justify-between bg-white border-b-4 border-green-900 rounded-t-md shadow-md p-2">
                 <h2 class="font-semibold">Tiragem de faltas</h2>
@@ -97,7 +97,7 @@
     <div class="w-full flex flex-col">
         <!-- Listagem por grupo -->
         {% for group in groups %}
-            <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-4 gap-2">
+            <div data-group="{{ group.name }}" class="group-content {% if not forloop.first %} hidden {% endif %} w-full grid grid-cols-1 md:grid-cols-5 gap-2">
                 <!-- Listagem de militares por grupo -->
                 {% for presence in group.presences %}
                     <div class="search-content p-2 bg-white border border-gray-200 rounded-md shadow-md gap-2 text-center">

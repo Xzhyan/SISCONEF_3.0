@@ -5,7 +5,7 @@
 {% block content %}
 <div class="w-full grid grid-cols-1 md:grid-cols-4 p-2 gap-2">
     <!-- Formulário -->
-    <div class="flex flex-col h-[492px] bg-white border border-gray-200 rounded-md shadow-md gap-2 p-2 {% if editing %} ring-2 ring-blue-500 bg-blue-50/50 {% else %} ring-1 ring-gray-200 bg-white {% endif %}">
+    <div class="flex flex-col h-[570px] bg-white border border-gray-200 rounded-md shadow-md gap-2 p-2 {% if editing %} ring-2 ring-blue-500 bg-blue-50/50 {% else %} ring-1 ring-gray-200 bg-white {% endif %}">
         {% if editing %}
             <div class="flex flex-col md:flex-row items-center justify-between">
                 <h2 class="font-semibold p-2">Editando: {{ military }}</h2>
@@ -71,7 +71,7 @@
     <div class="md:col-span-3 flex flex-col gap-2">
         <!-- Titulo e Pesquisa -->
         <div class="flex flex-col md:flex-row items-center justify-between bg-white border border-gray-200 rounded-md shadow-md p-2">
-            <h2 class="font-semibold">Lista de militares</h2>
+            <h2 class="font-semibold">Lista de militares da SU: {{ subunit }}</h2>
 
             <input type="search" id="search"
                 class="w-[400px] bg-gray-200 p-2 rounded-md shadow-md"
@@ -79,9 +79,9 @@
             >
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 w-full h-[600px] overflow-x-auto">
             {% for military in militaries %}
-                <div class="search-content flex flex-col text-center items-center justify-center bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
+                <div class="search-content flex flex-col h-[110px] text-center items-center justify-center bg-white border border-gray-200 rounded-md shadow-md p-2 gap-2">
                     <!-- Nome de ocupação -->
                     <div class="flex flex-col items-center justify-center">
                         <p class="font-semibold">{{ military }}</p>
@@ -89,7 +89,7 @@
                     </div>
                     
                     <!-- Ações -->
-                    <div class="flex flex-col md:flex-row items-center justify-center gap-2">
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-1">
                         <a href="{% url 'military-update' military.id %}"
                             class="w-[100px] bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
                         >
@@ -100,6 +100,12 @@
                             class="w-[100px] bg-red-700 hover:bg-red-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
                         >
                             Desativar
+                        </a>
+
+                        <a href="{% url 'change-subunit' military.id %}"
+                            class="w-[100px] bg-blue-700 hover:bg-blue-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
+                        >
+                            Transferir
                         </a>
                     </div>
                 </div>

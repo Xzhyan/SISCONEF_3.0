@@ -1,6 +1,9 @@
 # forms
 from django import forms
 
+# db
+from django.db.models import Q
+
 # models
 from ..models import Military
 from staff.models import Graduation
@@ -64,6 +67,34 @@ class MilitaryCreationForm(forms.ModelForm):
         self.fields['graduation'].empty_label = "selecione uma graduação"
         self.fields['occupation'].empty_label = "selecione uma ocupação"
 
+    def clean(self):
+        cleaned_data = super().clean()
+
+        graduation = cleaned_data.get('graduation')
+        name = cleaned_data.get('name')
+        number = cleaned_data.get('number')
+
+        if graduation and name:
+            militaries = Military.objects.filter(
+                graduation=graduation
+            ).filter(
+                Q(name__iexact=name) |
+                Q(number=number)
+            )
+
+            # Se estiver editando, exclui o próprio registro
+            if self.instance.pk:
+                militaries = militaries.exclude(
+                    pk=self.instance.pk
+                )
+
+            if militaries.exists():
+                raise forms.ValidationError(
+                    "Já existe um militar com o mesmo nome ou número nesta graduação."
+                )
+
+        return cleaned_data
+
 
 class MilitaryMultiCreationForm(forms.ModelForm):
     """Formulário para adicionar vários militares"""
@@ -104,3 +135,29 @@ class MilitaryMultiCreationForm(forms.ModelForm):
 
         self.fields['graduation'].empty_label = "selecione uma graduação"
         self.fields['occupation'].empty_label = "selecione uma ocupação"
+
+
+class ChangeSubunitForm(forms.ModelForm):
+    """Formulário para trocar a subunidade do militar"""
+
+    class Meta:
+        model = Military
+
+        fields = ['subunit']
+
+        labels = {
+            'subunit': "Nova subunidade"
+        }
+
+        widgets = {
+            'subunit': forms.Select(
+                attrs={
+                    'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2"
+                }
+            )
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['subunit'].empty_label = "selecione uma subunidade"

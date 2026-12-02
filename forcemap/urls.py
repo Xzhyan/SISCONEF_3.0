@@ -10,6 +10,7 @@ urlpatterns = [
     path('military/create/', military_views.military_create, name='military-create'),
     path('military/update/<int:id>/', military_views.military_update, name='military-update'),
     path('military/delete/<int:id>/', military_views.military_delete, name='military-delete'),
+    path('military/change/subunit/<int:id>/', military_views.change_subunit, name='change-subunit'),
 
     # Registro de militares de férias
     path('dayoff/list/', dayoff_views.dayoff_list, name='dayoff-list'),

@@ -16,7 +16,7 @@ from ..models import Military
 from staff.models import Subunit
 
 # forms
-from ..forms.military_form import MilitaryCreationForm, MilitaryMultiCreationForm
+from ..forms.military_form import MilitaryCreationForm, MilitaryMultiCreationForm, ChangeSubunitForm
 
 
 @login_required
@@ -82,6 +82,8 @@ def military_create(request: HttpRequest) -> HttpResponse:
             # campos dinâmicos
             numbers = request.POST.getlist('number[]')
             names = request.POST.getlist('name[]')
+
+            # ADICIONAR UMA VERIFICAÇÃO DE ADICIONAR MULTIPLOS MILITARES
 
             for number, name in zip(numbers, names):
                 Military.objects.create(
@@ -168,3 +170,35 @@ def military_delete(request: HttpRequest, id: int) -> HttpResponse:
 
     messages.success(request, "Militar desativado com sucesso!")
     return redirect('military-list')
+
+
+@login_required
+@user_passes_test(roles_required)
+def change_subunit(request: HttpRequest, id: int) -> HttpResponse:
+    """Tela para alterar a subunidade do militar"""
+
+    military = get_object_or_404(Military, pk=id)
+
+    if request.method == 'POST':
+        form = ChangeSubunitForm(request.POST, instance=military)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, "Militar transferido com sucesso!")
+            return redirect('military-list')
+
+        else:
+            messages.error(request, "Erro ao transferir o militar!")
+
+    else:
+        form = ChangeSubunitForm(instance=military) 
+
+    context = {
+        'military': military,
+
+        # forms
+        'form': form
+    }
+
+    return render(request, 'forcemap/military/change_subunit.html', context)
