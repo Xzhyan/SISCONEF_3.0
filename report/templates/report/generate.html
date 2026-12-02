@@ -45,7 +45,7 @@
                         {% elif field.name == 'destination' %}
                             {{ field.label_tag }}
 
-                            <div class="w-full h-[100px] border border-gray-300 p-2 rounded-md overflow-x-auto grid grid-cols-3 gap-2">
+                            <div class="w-full h-[100px] border border-gray-300 p-2 rounded-md overflow-x-auto flex flex-col gap-2">
                                 {% for checkbox in field %}
                                     <label class="flex items-center gap-2">
                                         {{ checkbox.tag }}
