@@ -21,7 +21,7 @@
                         {% if field.name == 'subunit' %}
                             {{ field.label_tag }}
                             
-                            <div class="w-full h-[100px] border border-gray-300 rounded-md p-2 grid grid-cols-2 gap-2">
+                            <div class="w-full border border-gray-300 rounded-md p-2 grid grid-cols-2 gap-2">
                                 {% for checkbox in field %}
                                     <label class="flex items-center gap-2">
                                         {{ checkbox.tag }}
@@ -33,7 +33,7 @@
                         {% elif field.name == 'graduation' %}
                             {{ field.label_tag }}
                             
-                            <div class="w-full h-[100px] border border-gray-300 rounded-md p-2 overflow-y-auto grid grid-cols-3 gap-2">
+                            <div class="w-full border border-gray-300 rounded-md p-2 grid grid-cols-3 gap-2">
                                 {% for checkbox in field %}
                                     <label class="flex items-center gap-2">
                                         {{ checkbox.tag }}
@@ -45,7 +45,7 @@
                         {% elif field.name == 'destination' %}
                             {{ field.label_tag }}
 
-                            <div class="w-full h-[100px] border border-gray-300 p-2 rounded-md overflow-y-auto flex flex-col gap-2">
+                            <div class="w-full border border-gray-300 p-2 rounded-md flex flex-col gap-2">
                                 {% for checkbox in field %}
                                     <label class="flex items-center gap-2">
                                         {{ checkbox.tag }}
