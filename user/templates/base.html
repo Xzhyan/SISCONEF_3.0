@@ -18,10 +18,14 @@
             {% for message in messages %}
                 <div id="pop-up"
                     class="
+                        flex items-center justify-center text-center
                         font-semibold
                         bg-zinc-900
                         border border-zinc-600
                         px-6 py-4 rounded-md shadow-md
+                        whitespace-pre-line
+                        max-h-40 overflow-y-auto
+                        max-w-sm
                         {% if message.tags == 'success' %}
                             text-green-600
                         {% elif message.tags == 'error' %}
@@ -33,7 +37,7 @@
                         {% endif %}
                     "
                 >
-                    {{ message }}
+                    <p>{{ message }}</p>
                 </div>
             {% endfor %}
         </div>

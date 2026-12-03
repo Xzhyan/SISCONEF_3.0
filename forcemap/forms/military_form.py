@@ -75,12 +75,14 @@ class MilitaryCreationForm(forms.ModelForm):
         number = cleaned_data.get('number')
 
         if graduation and name:
+            query = Q(name__iexact=name)
+
+            if number is not None:
+                query |= Q(number=number)
+
             militaries = Military.objects.filter(
                 graduation=graduation
-            ).filter(
-                Q(name__iexact=name) |
-                Q(number=number)
-            )
+            ).filter(query)
 
             # Se estiver editando, exclui o próprio registro
             if self.instance.pk:

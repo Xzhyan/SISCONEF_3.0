@@ -72,6 +72,9 @@ def military_create(request: HttpRequest) -> HttpResponse:
         manager=request.user
     ).first()
 
+    # lista de militares que não foi possível salvar no db
+    no_saved_list = []
+
     if request.method == 'POST':
         form = MilitaryMultiCreationForm(request.POST)
 
@@ -83,18 +86,53 @@ def military_create(request: HttpRequest) -> HttpResponse:
             numbers = request.POST.getlist('number[]')
             names = request.POST.getlist('name[]')
 
-            # ADICIONAR UMA VERIFICAÇÃO DE ADICIONAR MULTIPLOS MILITARES
+            # busca todos os militares da subunidade do usuário
+            militaries = Military.objects.filter(
+                subunit=subunit,
+                graduation=graduation,
+                is_active=True
+            ).values('name', 'number')
+
+            # Verifica a existencia de miltares de mesmo nome
+            existing_names = {
+                military['name'].lower()
+                for military in militaries
+            }
+
+            # Verifica a existencia de militares de mesmo numero
+            existing_numbers = {
+                military['number']
+                for military in militaries
+                if military['number'] is not None
+            }
 
             for number, name in zip(numbers, names):
+
+                number = int(number) if number.strip() else None
+
+                if (
+                    name.lower() in existing_names or
+                    (number is not None and number in existing_numbers)
+                ):
+                    response: str = f'{number} {name}'
+                    no_saved_list.append(response)
+                    continue
+
                 Military.objects.create(
                     subunit=subunit,
                     graduation=graduation,
-                    number=int(number) if number.strip() else None,
+                    number=number,
                     name=name,
                     occupation=occupation
                 )
 
-            messages.success(request, "Militares criados com sucesso!")
+                # Atualiza os conjuntos para identificar duplicados dentro da própria lista enviada pelo usuário.
+                existing_names.add(name.lower())
+
+                if number is not None:
+                    existing_numbers.add(number)
+
+            messages.success(request, "Militares cadastrados com sucesso!")
             return redirect('military-list')
 
         else:
@@ -104,6 +142,8 @@ def military_create(request: HttpRequest) -> HttpResponse:
         form = MilitaryMultiCreationForm()
 
     context = {
+        'no_save_list': no_saved_list,
+    
         # forms
         'form': form,
     }
