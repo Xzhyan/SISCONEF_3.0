@@ -133,7 +133,7 @@ def military_create(request: HttpRequest) -> HttpResponse:
                     existing_numbers.add(number)
 
             messages.success(request, "Militares cadastrados com sucesso!")
-            return redirect('military-list')
+            return redirect('military-create')
 
         else:
             messages.error(request, "Erro ao criar os militares!")
