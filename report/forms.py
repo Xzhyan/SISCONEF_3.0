@@ -18,9 +18,10 @@ class FiltersForm(forms.Form):
         )
     )
 
-    subunit = forms.ModelChoiceField(
+    subunit = forms.ModelMultipleChoiceField(
         queryset=Subunit.objects.filter(is_active=True),
         label="Subunidade",
+        required=False,
         widget=forms.CheckboxSelectMultiple(
             attrs={
                 'class': "w-6 h-6"
@@ -28,9 +29,10 @@ class FiltersForm(forms.Form):
         )
     )
 
-    graduation = forms.ModelChoiceField(
+    graduation = forms.ModelMultipleChoiceField(
         queryset=Graduation.objects.filter(is_active=True),
         label="Graduações",
+        required=False,
         widget=forms.CheckboxSelectMultiple(
             attrs={
                 'class': "w-6 h-6"
@@ -38,9 +40,10 @@ class FiltersForm(forms.Form):
         )  
     )
 
-    destination = forms.ModelChoiceField(
+    destination = forms.ModelMultipleChoiceField(
         queryset=Destination.objects.filter(is_active=True),
         label="Destinos",
+        required=False,
         widget=forms.CheckboxSelectMultiple(
             attrs={
                 'class': "w-6 h-6"

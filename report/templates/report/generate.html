@@ -3,115 +3,127 @@
 {% block title %} Relatórios {% endblock %}
 
 {% block content %}
-<div class="w-full grid grid-cols-1 md:grid-cols-4 p-2 gap-2">
+<div class="w-full grid grid-cols-1 md:grid-cols-6 p-2 gap-2">
     <!-- Menu de controle -->
-    <div class="md:col-span-1 bg-white rounded-md shadow-md p-2 flex flex-col gap-2">
+    <div class="md:col-span-2 h-fit bg-white rounded-md shadow-md p-2 flex flex-col">
         <h2 class="font-semibold text-center">Gerador de Relatórios</h2>
 
         <!-- Filtros -->
-        <div class="p-2">
-            <form action=""
-                class="flex flex-col gap-2"
+        <form method="POST"
+            class="flex flex-col gap-2"
+        >
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="w-full flex flex-col">
+
+                    <!-- Filtro de subunidade -->
+                    {% if field.name == 'subunit' %}
+                        <details class="w-full border border-gray-300 rounded-md group">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer font-semibold hover:bg-gray-50 rounded-md">
+                                {{ field.label }}
+                                <span class="transition-transform group-open:rotate-180">⌄</span>
+                            </summary>
+
+                            <div id="subunit-content" class="p-2 grid grid-cols-3 gap-2 border-t border-gray-200">
+                                {% for checkbox in field %}
+                                    <label class="flex items-center gap-2">
+                                        {{ checkbox.tag }}
+                                        {{ checkbox.choice_label }}
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </details>
+
+                    <!-- Filtro de graduation -->
+                    {% elif field.name == 'graduation' %}
+                        <details class="w-full border border-gray-300 rounded-md group">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer font-semibold hover:bg-gray-50 rounded-md">
+                                {{ field.label }}
+                                <span class="transition-transform group-open:rotate-180">⌄</span>
+                            </summary>
+
+                            <div id="subunit-content" class="p-2 grid grid-cols-3 gap-2 border-t border-gray-200">
+                                {% for checkbox in field %}
+                                    <label class="flex items-center gap-2">
+                                        {{ checkbox.tag }}
+                                        {{ checkbox.choice_label }}
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </details>
+
+                    <!-- Filtro de destinos -->
+                    {% elif field.name == 'destination' %}
+                        <details class="w-full border border-gray-300 rounded-md group">
+                            <summary class="flex items-center justify-between p-3 cursor-pointer font-semibold hover:bg-gray-50 rounded-md">
+                                {{ field.label }}
+                                <span class="transition-transform group-open:rotate-180">⌄</span>
+                            </summary>
+
+                            <div id="subunit-content" class="p-2 grid grid-cols-2 gap-2 border-t border-gray-200">
+                                {% for checkbox in field %}
+                                    <label class="flex items-center gap-2">
+                                        {{ checkbox.tag }}
+                                        {{ checkbox.choice_label }}
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </details>
+                    <!-- Exibe os outros campos do form -->
+                    {% else %}
+                        {{ field.label_tag }}
+                        {{ field }}
+                    {% endif %}
+
+                    <!-- Erros do campo -->
+                    {% for error in field.errors %}
+                        <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
+                            <p>{{ error }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit"
+                class="w-[100px] mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
             >
-                {% csrf_token %}
-
-                {% for field in form %}
-                    <div class="w-full flex flex-col">
-                        <!-- Trata diferente o campo subunit por ser checkbox  -->
-                        {% if field.name == 'subunit' %}
-                            {{ field.label_tag }}
-                            
-                            <div class="w-full border border-gray-300 rounded-md p-2 grid grid-cols-2 gap-2">
-                                {% for checkbox in field %}
-                                    <label class="flex items-center gap-2">
-                                        {{ checkbox.tag }}
-                                        {{ checkbox.choice_label }}
-                                    </label>
-                                {% endfor %}
-                            </div>
-                        <!-- Trata diferente o campo graduações por ser checkbox  -->
-                        {% elif field.name == 'graduation' %}
-                            {{ field.label_tag }}
-                            
-                            <div class="w-full border border-gray-300 rounded-md p-2 grid grid-cols-3 gap-2">
-                                {% for checkbox in field %}
-                                    <label class="flex items-center gap-2">
-                                        {{ checkbox.tag }}
-                                        {{ checkbox.choice_label }}
-                                    </label>
-                                {% endfor %}
-                            </div>
-                        <!-- Trata diferente o campo destinos por ser checkbox  -->
-                        {% elif field.name == 'destination' %}
-                            {{ field.label_tag }}
-
-                            <div class="w-full border border-gray-300 p-2 rounded-md flex flex-col gap-2">
-                                {% for checkbox in field %}
-                                    <label class="flex items-center gap-2">
-                                        {{ checkbox.tag }}
-                                        {{ checkbox.choice_label }}
-                                    </label>
-                                {% endfor %}
-                            </div>
-                        {% else %}
-                            {{ field.label_tag }}
-                            {{ field }}
-                        {% endif %}
-
-                        <!-- Erros do campo -->
-                        {% for error in field.errors %}
-                            <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
-                                <p>{{ error }}</p>
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% endfor %}
-
-                <!-- Erros gerais do form -->
-                {% for error in form.non_field_errors %}
-                    <div class="p-2 text-sm text-red-500 border border-red-500 rounded-md shadow-md">
-                        <p>{{ error }}</p>
-                    </div>
-                {% endfor %}
-
-                <button type="submit"
-                    class="w-[100px] mx-auto bg-green-700 hover:bg-green-600 transition border border-gray-200 text-white transition rounded-md shadow-md px-4 cursor-pointer font-semibold py-2"
-                >
-                    Atualizar
-                </button>
-            </form>
-        </div>
+                Atualizar
+            </button>
+        </form>
     </div>
 
     <!-- Listagem das prenseças -->
-    <div class="md:col-span-3 bg-white rounded-md shadow-md flex flex-col p-2 gap-2">
-        <div class="flex">
+    <div class="w-full md:col-span-4 h-[660px] bg-white rounded-md shadow-md flex flex-col p-2 gap-2">
+        <div class="shrink-0">
             <input type="search" id="search"
                 class="w-[400px] bg-gray-200 p-2 rounded-md shadow-md"
                 placeholder="Procurar militar..."
             >
         </div>
 
-        <table class="w-full text-center">
-            <thead class="bg-gray-900 text-sm text-white sticky top-0 z-10">
-                <tr>
-                    <th class="p-1 font-semibold">Nome</th>
-                    <th class="p-1 font-semibold">Ocupação</th>
-                    <th class="p-1 font-semibold">Subunidade</th>
-                    <th class="p-1 font-semibold">Destino</th>
-                </tr>
-            </thead>
-            <tbody class="bg-white shadow-md">
-                {% for presence in presences %}
-                    <tr class="search-content hover:bg-gray-100 border-b border-gray-500 shadow-md transition">
-                        <td class="p-1">{{ presence.military }}</td>
-                        <td class="p-1">({{ presence.military.occupation|default:"tropa"  }})</td>
-                        <td class="p-1">{{ presence.military.subunit }}</td>
-                        <td class="p-1">{{ presence.destination}}</td>
+        <div class="flex-1 min-h-0 overflow-y-auto">
+            <table class="w-full text-center">
+                <thead class="bg-gray-900 text-sm text-white sticky top-0 z-10">
+                    <tr>
+                        <th class="p-1 font-semibold">Nome</th>
+                        <th class="p-1 font-semibold">Ocupação</th>
+                        <th class="p-1 font-semibold">Subunidade</th>
+                        <th class="p-1 font-semibold">Destino</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="bg-white shadow-md">
+                    {% for presence in presences %}
+                        <tr class="search-content hover:bg-gray-100 border-b border-gray-500 shadow-md transition">
+                            <td class="p-1">{{ presence.military }}</td>
+                            <td class="p-1">({{ presence.military.occupation|default:"tropa"  }})</td>
+                            <td class="p-1">{{ presence.military.subunit }}</td>
+                            <td class="p-1">{{ presence.destination}}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 <script>
