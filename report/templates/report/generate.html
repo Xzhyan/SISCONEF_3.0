@@ -113,12 +113,12 @@
                     </tr>
                 </thead>
                 <tbody class="bg-white shadow-md">
-                    {% for presence in presences %}
+                    {% for report in reports %}
                         <tr class="search-content hover:bg-gray-100 border-b border-gray-500 shadow-md transition">
-                            <td class="p-1">{{ presence.military }}</td>
-                            <td class="p-1">({{ presence.military.occupation|default:"tropa"  }})</td>
-                            <td class="p-1">{{ presence.military.subunit }}</td>
-                            <td class="p-1">{{ presence.destination}}</td>
+                            <td class="p-1">{{ report.military }}</td>
+                            <td class="p-1">({{ report.military.occupation|default:"tropa"  }})</td>
+                            <td class="p-1">{{ report.military.subunit }}</td>
+                            <td class="p-1">{{ report.dest_display}}</td>
                         </tr>
                     {% endfor %}
                 </tbody>
