@@ -307,6 +307,24 @@
   .h-\[660px\] {
     height: 660px;
   }
+<<<<<<< HEAD
+=======
+  .h-\[700px\] {
+    height: 700px;
+  }
+  .h-\[720px\] {
+    height: 720px;
+  }
+  .h-\[800px\] {
+    height: 800px;
+  }
+  .h-\[810px\] {
+    height: 810px;
+  }
+  .h-\[1000px\] {
+    height: 1000px;
+  }
+>>>>>>> a90fb831e8ec836d30dfcca03db946ca31224a4a
   .h-fit {
     height: fit-content;
   }

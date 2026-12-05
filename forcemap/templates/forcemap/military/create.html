@@ -16,6 +16,14 @@
         </div>
     </div>
 
+    {% if no_saved_list %}
+        <div>
+            {% for name in no_saved_list %}
+                <p>{{ name }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <div class="flex flex-col">
         <form method="POST"
             class="flex flex-col gap-2"
