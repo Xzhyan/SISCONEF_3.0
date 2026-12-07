@@ -10,6 +10,7 @@ class FiltersForm(forms.Form):
 
     date = forms.DateField(
         label="Data",
+        required=False,
         widget=forms.DateInput(
             attrs={
                 'type': 'date',
