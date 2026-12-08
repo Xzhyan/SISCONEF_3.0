@@ -149,5 +149,22 @@
         });
 
     });
+
+    // Desmarcar checkboxes ao atualizar
+    const updateButton = document.getElementById('update-button');
+    const form = updateButton.closest('form');
+
+    updateButton.addEventListener('click', () => {
+
+        setTimeout(() => {
+            const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+        }, 0);
+
+    });
 </script>
 {% endblock %}

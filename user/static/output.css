@@ -555,9 +555,6 @@
   .bg-red-700 {
     background-color: var(--color-red-700);
   }
-  .bg-sky-700 {
-    background-color: var(--color-sky-700);
-  }
   .bg-white {
     background-color: var(--color-white);
   }
@@ -706,9 +703,6 @@
     }
     .hover\:bg-red-600:hover {
       background-color: var(--color-red-600);
-    }
-    .hover\:bg-sky-600:hover {
-      background-color: var(--color-sky-600);
     }
   }
   .focus\:ring-indigo-500:focus {

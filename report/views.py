@@ -37,6 +37,17 @@ from reportlab.platypus import (
 from io import BytesIO
 
 
+def quantity(data: list):
+    """Faz a contagem das quantidades de militares"""
+
+    # tabela
+    # PDG | EM | 1ª BIA | 2 ª BIA | 3ª BIA | BIA C | PRONTO | FÉRIAS | DISP | OUTROS
+
+    
+
+    return quantity
+
+
 def pdf_generate(data: list):
     """Monta o pdf para download"""
 
@@ -231,6 +242,9 @@ def report(request: HttpRequest) -> HttpResponse:
             # Trata os filtros
             if form_type == 'generate':
                 reports = search_presences(date, subunits, graduations, destinations)
+
+                # Limpa o form dps de atualizar com os filtros
+                form = FiltersForm()
 
             # Trata o download do pdf
             elif form_type == 'download':
