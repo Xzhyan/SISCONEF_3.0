@@ -14,6 +14,9 @@ from django.contrib import messages
 # utils
 from django.utils import timezone
 
+# db
+from django.db.models import Count
+
 # models
 from staff.models import Subunit
 from forcemap.models import Presence, Dayoff, Military
@@ -37,13 +40,19 @@ from reportlab.platypus import (
 from io import BytesIO
 
 
-def quantity(data: list):
+def calc_quantity(data: list | None = None):
     """Faz a contagem das quantidades de militares"""
 
     # tabela
     # PDG | EM | 1ª BIA | 2 ª BIA | 3ª BIA | BIA C | PRONTO | FÉRIAS | DISP | OUTROS
 
-    
+    militaries = Military.objects.values(
+        'graduation__name'
+    ).annotate(
+        total=Count('id')
+    ).order_by('graduation__order')
+
+    quantity = militaries
 
     return quantity
 
@@ -64,11 +73,10 @@ def pdf_generate(data: list):
 
     elements = []
 
-    # cabeçalho da tabela
+    # Tabela das presenças
     table_data = [
         ['Nome', 'Ocupação', 'Subunidade', 'Destino']
     ]
-
 
     # adicionando os dados
     for report in data:
@@ -82,6 +90,15 @@ def pdf_generate(data: list):
         ])
 
     table = Table(table_data)
+
+    # Tabela de quantitativo
+    quantity_data = [
+        ['PDG', 'EM', '1ª BIA', '2 ª BIA', '3ª BIA', 'BIA C', 'PRONTO', 'FÉRIAS', 'DISP', 'OUTROS']
+    ]
+
+    quantity = calc_quantity()
+    print(quantity)
+
 
     table.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#111827')),
