@@ -15,3 +15,4 @@ def roles_required(user):
     ]
 
     return user.role in roles
+

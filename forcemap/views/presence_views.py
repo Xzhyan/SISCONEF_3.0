@@ -114,6 +114,7 @@ def presences(request: HttpRequest) -> HttpResponse:
         form = PresenceCreationForm()
 
     context = {
+        'subunit': subunit,
         'groups': groups,
 
         # forms

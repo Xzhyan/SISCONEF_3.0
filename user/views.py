@@ -13,7 +13,8 @@ from django.contrib import messages
 User = get_user_model()
 
 # forms
-from .forms import LoginForm
+from .forms import LoginForm, CustomPasswordChangeForm
+
 
 def user_login(request: HttpRequest) -> HttpResponse:
     """Tela de login do usuário"""
@@ -30,8 +31,11 @@ def user_login(request: HttpRequest) -> HttpResponse:
             if request.user.is_staff:
                 return redirect('user-list')
 
-            if not request.user.role == 'AUDITOR':
-                return redirect('military-list')
+            if request.user.role == 'AUDITOR':
+                return redirect('report')
+
+            else:
+                return redirect('presences')
 
         else:
             messages.error(request, "Acesso negado!")
@@ -44,6 +48,27 @@ def user_login(request: HttpRequest) -> HttpResponse:
     }
 
     return render(request, './user/user_login.html', context)
+
+
+def user_profile(request: HttpRequest) -> HttpResponse:
+    """Tela de controle do perfil do usuário"""
+
+    form = CustomPasswordChangeForm(
+        user=request.user,
+        data=request.POST or None,
+    )
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+
+        messages.success(request, "Senha alterada com sucesso!")
+        return redirect('user-login')
+
+    context = {
+        'form': form
+    }
+
+    return render(request, './user/profile.html', context)
 
 
 def user_logout(request: HttpRequest) -> HttpResponse:

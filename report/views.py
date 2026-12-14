@@ -1,25 +1,17 @@
 # shortcuts
-from django.shortcuts import render, redirect
+from django.shortcuts import render
 
 # http
 from django.http import HttpResponse, HttpRequest
 
-# core
-from core.helpers import roles_required
-
 # contrib
 from django.contrib.auth.decorators import login_required, user_passes_test
-from django.contrib import messages
 
 # utils
 from django.utils import timezone
 
-# db
-from django.db.models import Count
-
 # models
-from staff.models import Subunit
-from forcemap.models import Presence, Dayoff, Military, Graduation
+from forcemap.models import Presence, Dayoff, Graduation
 
 # forms
 from .forms import FiltersForm
@@ -29,11 +21,9 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
-from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.platypus import (
     SimpleDocTemplate,
-    Paragraph,
     Table,
     TableStyle,
     Spacer,
@@ -347,6 +337,17 @@ def search_presences(date, subunits, graduations, destinations):
     )
 
     return reports
+
+
+def roles_required(user):
+    """Verifica o cargo do usuário para permitir"""
+
+    roles = [
+        'BRIGADA',
+        'AUDITOR'
+    ]
+
+    return user.role in roles
 
 
 @login_required

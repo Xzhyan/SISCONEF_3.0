@@ -42,6 +42,7 @@ def dayoff_list(request: HttpRequest) -> HttpResponse:
     )
 
     context = {
+        'subunit': subunit,
         'militaries': militaries,
         'dayoffs': dayoffs
     }

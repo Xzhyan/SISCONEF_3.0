@@ -124,3 +124,22 @@ class CustomUserUpdateForm(forms.ModelForm):
                 }
             )
         }
+
+
+class CustomPasswordChangeForm(PasswordChangeForm):
+    """Formulário de alteração de senha"""
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.widget.attrs.update({
+                'class': "w-full bg-white hover:bg-gray-50 transition outline-none border border-gray-300 rounded-md shadow-md p-2",
+                'placeholder': field.label,
+            })
+
+        # Personalização individual
+        self.fields['old_password'].label = 'Senha atual'
+        self.fields['new_password1'].label = 'Nova senha'
+        self.fields['new_password2'].label = 'Confirme a nova senha'
+

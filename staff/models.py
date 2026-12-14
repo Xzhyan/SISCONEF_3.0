@@ -24,7 +24,8 @@ class Subunit(models.Model):
         User,
         on_delete=models.SET_NULL,
         null=True,
-        blank=True
+        blank=True,
+        related_name='subunits'
     )
 
     is_active = models.BooleanField(default=True)
